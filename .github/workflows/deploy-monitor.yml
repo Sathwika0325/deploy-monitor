@@ -1,6 +1,8 @@
 name: Deploy Monitor — Daily Check
 
 on:
+  push:
+    branches: [master] # Remove after first run if you want
   schedule:
     # Runs daily at 13:00 UTC (8:00 AM Central Time)
     - cron: "0 13 * * *"
