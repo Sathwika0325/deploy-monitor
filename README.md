@@ -84,10 +84,13 @@ Or from GitHub UI: Actions → Deploy Monitor → Run workflow
 
 The dashboard shows:
 - Real-time deployment freshness for all 55 repos
-- Color-coded badges (Fresh = green, Stale = yellow, Old = red)
-- Click "Repos Monitored" to see the full list with GitHub links
-- Search/filter to find specific repos
+- Color-coded badges: Fresh (green), Stale (yellow), Old (red), **Failing (red with ⚠️)**
+- **🆕 tags** on repos that just failed or just went stale (within last 24h)
+- Click "Repos Monitored" to see the full list with **search filter** and GitHub links
+- Click Fresh/Stale/Old counts to filter the repo list by category
+- Search bar to filter repo cards by name
 - Direct links to GitHub Actions runs
+- Last failure timestamp shown on failing repos
 
 The dashboard reads `state.json` and `repos.json` directly from the repo on every page load — no server needed.
 
@@ -120,17 +123,47 @@ To find the workflow filename for a repo, check `.github/workflows/` in that rep
 
 ## Notification format
 
-You'll get a Slack DM like:
+### ✅ Successful deploys (Slack DM to you)
 
 > 🚀 **3 new deployment(s) detected**
 >
 > **collaterate/sls-loyalty-system**
 >   • `main` by dstephens — Aug 21, 3:45 PM
 >     [View run](https://github.com/...)
+
+### 🔴 Failed deploys (Slack #deploy-dashboard-channel)
+
+> 🔴 **1 deploy FAILURE(s) detected**
 >
 > **collaterate/sls-event-handler**
->   • `develop` by jsmith — Aug 21, 4:12 PM
->     [View run](https://github.com/...)
+>   • Branch: `develop` | By: jsmith | Aug 23, 2:12 PM
+>   • Commit: fix: broken import in handler
+>   • [View failed run](https://github.com/...)
+
+### ⚠️ Staleness crossing (Slack #deploy-dashboard-channel)
+
+> ⚠️ **2 repo(s) just crossed 30-day staleness threshold**
+>
+>   • **collaterate/sls-old-service** — 31 days without a deploy
+>   • **collaterate/legacy-tool** — 30 days without a deploy
+
+## Alert routing
+
+| Event | Destination | Frequency |
+|---|---|---|
+| ✅ New successful deploy | DM to you only | Every daily run |
+| 🔴 Deploy failure detected | #deploy-dashboard-channel | Every daily run (new failures only) |
+| ⚠️ Repo crosses 30-day stale threshold | #deploy-dashboard-channel | Once per crossing (resets on deploy) |
+
+## State tracking (`state.json` fields per repo)
+
+| Field | Purpose |
+|---|---|
+| `lastRunId` | Last successful run ID (prevents duplicate success notifications) |
+| `lastChecked` | Timestamp of last successful deploy (used for freshness/staleness) |
+| `lastFailedRunId` | Last failed run ID (prevents duplicate failure alerts) |
+| `lastFailedAt` | Timestamp of last failure (dashboard shows this) |
+| `wasStaleNotified` | Boolean — prevents repeat staleness alerts (resets on new deploy) |
 
 ## FAQ
 
