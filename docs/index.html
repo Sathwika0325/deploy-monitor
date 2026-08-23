@@ -45,6 +45,8 @@
         .modal-overlay.active { display: flex; }
         .modal { background: #1e293b; border: 1px solid #334155; border-radius: 12px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto; padding: 2rem; }
         .modal h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #f1f5f9; }
+        .modal-search { width: 100%; background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1rem; }
+        .modal-search::placeholder { color: #64748b; }
         .modal-close { float: right; background: none; border: none; color: #64748b; font-size: 1.5rem; cursor: pointer; }
         .modal-close:hover { color: #f1f5f9; }
         .repo-list { list-style: none; }
@@ -72,6 +74,7 @@
         <div class="modal">
             <button class="modal-close" onclick="closeModal()">&times;</button>
             <h2 id="modal-title">All Monitored Repos</h2>
+            <input type="text" class="modal-search" id="modal-search" placeholder="Search repos..." oninput="filterModalList()">
             <ul class="repo-list" id="modal-list"></ul>
         </div>
     </div>
@@ -107,6 +110,12 @@
             modal.classList.add('active');
         }
         function closeModal() { document.getElementById('modal').classList.remove('active'); }
+        function filterModalList() {
+            const query = document.getElementById('modal-search').value.toLowerCase();
+            document.querySelectorAll('#modal-list li').forEach(li => {
+                li.style.display = li.textContent.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
 
         function daysSince(dateStr) {
             if (!dateStr) return null;
