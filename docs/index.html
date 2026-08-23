@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploy Freshness Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; padding: 24px; color: #333; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; color: #2f5496; }
+    .subtitle { color: #666; font-size: 0.85rem; margin-bottom: 20px; }
+    .stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat { padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .stat-fresh { background: #d1e7dd; color: #198754; }
+    .stat-aging { background: #fff3cd; color: #856404; }
+    .stat-stale { background: #f8d7da; color: #dc3545; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th { background: #2f5496; color: white; padding: 10px 12px; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 0.85rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background: #f8f9fa; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .repo-name { font-family: monospace; font-size: 0.8rem; }
+    .type-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; background: #e9ecef; color: #495057; }
+    footer { margin-top: 20px; font-size: 0.75rem; color: #999; }
+  </style>
+</head>
+<body>
+  <h1>Deploy Freshness Dashboard</h1>
+  <p class="subtitle">Monitoring 55 repos in collaterate org | Generated: 2026-08-23 06:22 UTC</p>
+  
+  <div class="stats">
+    <div class="stat stat-fresh">🟢 Fresh (&lt;7d): 0</div>
+    <div class="stat stat-aging">🟡 Aging (7-30d): 0</div>
+    <div class="stat stat-stale">🔴 Stale (30d+): 55</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Repo</th>
+        <th>Type</th>
+        <th>Last Deploy</th>
+        <th>Days Ago</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="repo-name">sls-download-tracker</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">pace-portal</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-api-router</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-supplier-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-file-manager</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ai-chatbot</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-pdp-product-configuration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-job-router</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">po-dashboard</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-product-feed</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">gutenberg-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-loyalty-system</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-ai-app</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-brochure-page-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-db-proxy-test</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-instant-proof-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-ui-library</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">instant-proof-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-event-handler</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">kohler-form-data-collector</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-smartpress-agent</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-site-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-job-visuals</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">jitbit-retry-relay</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-product-discovery</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">bit-os</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-hubspot-integration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-admin-by-request</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-producer-2</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">mac-app-registry</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">postflight-telemetry</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-secure-storage</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">ledger-batch-page-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-jwt-authorizer</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ab-testing</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-collaterate-api-auth</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-fairview-img-analyzer</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">dna-data-catalog</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-sku-central</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">dynamic-event-bus</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-mcp-server</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-intl-shipping-hts-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">tbg-te-mcp-server</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-assets-information</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-smartpress-assets-manager</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-shopify-integration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-ip-blocking</td>
+        <td><span class="type-tag">Serverless</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">ledger-template-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-order-pricing-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">order-detail-shipping-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-monitoring-reports</td>
+        <td><span class="type-tag">Serverless</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-api-token-validator</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ledger-automation</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-order-shipments-api</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ledger-api</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Auto-generated by deploy-monitor. Refreshed daily at 8:00 AM CT.
+  </footer>
+</body>
+</html>

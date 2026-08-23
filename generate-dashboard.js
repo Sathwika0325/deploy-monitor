@@ -35,14 +35,14 @@ function main() {
   try {
     const raw = fs.readFileSync(STATE_FILE, "utf8").trim();
     if (raw) state = JSON.parse(raw);
-  } catch {
+  } catch (e) {
     state = {};
   }
 
   const now = Date.now();
   const rows = config.repos.map((repo) => {
     const s = state[repo.name];
-    const lastChecked = s?.lastChecked ? new Date(s.lastChecked) : null;
+    const lastChecked = s && s.lastChecked ? new Date(s.lastChecked) : null;
     const daysSince = lastChecked
       ? Math.floor((now - lastChecked.getTime()) / (24 * 60 * 60 * 1000))
       : null;
