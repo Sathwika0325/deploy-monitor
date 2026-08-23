@@ -1,0 +1,29 @@
+name: Auto-Discover New Deploy Repos (Weekly)
+
+on:
+  schedule:
+    # Runs every Sunday at 14:00 UTC (9:00 AM Central)
+    - cron: "0 14 * * 0"
+  workflow_dispatch: # Manual trigger
+
+permissions:
+  contents: read # Read-only — no PRs, no writes
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run repo discovery
+        env:
+          GITHUB_TOKEN: ${{ secrets.DEPLOY_MONITOR_PAT }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_USER_ID: "U05PV4J1C3D"
+        run: node discover-repos.js

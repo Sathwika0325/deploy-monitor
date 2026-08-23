@@ -7,7 +7,7 @@ on:
   workflow_dispatch: # Allow manual trigger for testing
 
 permissions:
-  contents: write # Needed to commit state.json back
+  contents: write # Needed to commit state.json and docs/ back
 
 jobs:
   check-deploys:
@@ -28,11 +28,22 @@ jobs:
           SLACK_USER_ID: "U05PV4J1C3D"
         run: node check-deploys.js
 
-      - name: Commit updated state
+      - name: Run staleness check (weekly alert)
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_USER_ID: "U05PV4J1C3D"
+          STALE_DAYS: "30"
+          SUMMARY_DAY: "1"
+        run: node check-staleness.js
+
+      - name: Generate freshness dashboard
+        run: node generate-dashboard.js
+
+      - name: Commit updated state + dashboard
         run: |
           git config user.name "deploy-monitor[bot]"
           git config user.email "deploy-monitor[bot]@users.noreply.github.com"
-          git add state.json
-          # Only commit if state actually changed
-          git diff --staged --quiet || git commit -m "chore: update deploy monitor state [skip ci]"
+          git add state.json docs/
+          # Only commit if something actually changed
+          git diff --staged --quiet || git commit -m "chore: update deploy monitor state + dashboard [skip ci]"
           git push
