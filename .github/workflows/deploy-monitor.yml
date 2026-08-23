@@ -37,20 +37,11 @@ jobs:
           SUMMARY_DAY: "1"
         run: node check-staleness.js
 
-      - name: Generate freshness dashboard
-        run: node generate-dashboard.js
-
-      - name: Post dashboard to Slack channel
-        env:
-          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_DASHBOARD_CHANNEL: ${{ secrets.SLACK_DASHBOARD_CHANNEL }}
-        run: node post-dashboard.js
-
-      - name: Commit updated state + dashboard
+      - name: Commit updated state
         run: |
           git config user.name "deploy-monitor[bot]"
           git config user.email "deploy-monitor[bot]@users.noreply.github.com"
-          git add state.json docs/
+          git add state.json
           # Only commit if something actually changed
-          git diff --staged --quiet || git commit -m "chore: update deploy monitor state + dashboard [skip ci]"
+          git diff --staged --quiet || git commit -m "chore: update deploy monitor state [skip ci]"
           git push
