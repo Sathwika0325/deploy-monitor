@@ -110,6 +110,16 @@ async function main() {
         : [latestRun]; // First time: only report the most recent
 
       for (const run of newRuns) {
+        // Fetch the head commit message for context on what changed
+        let commitMsg = "";
+        try {
+          const commitUrl = `https://api.github.com/repos/${owner}/${repo.name}/commits/${run.head_sha}`;
+          const commitData = await githubGet(commitUrl);
+          commitMsg = (commitData.commit?.message || "").split("\n")[0].substring(0, 120);
+        } catch {
+          commitMsg = "(commit details unavailable)";
+        }
+
         newDeploys.push({
           repo: repo.name,
           branch: run.head_branch,
@@ -119,6 +129,8 @@ async function main() {
           runId: run.id,
           createdAt: run.created_at,
           updatedAt: run.updated_at,
+          commitMsg,
+          headSha: run.head_sha?.substring(0, 7) || "",
         });
       }
 
@@ -158,7 +170,7 @@ async function main() {
           hour: "2-digit",
           minute: "2-digit",
         });
-        message += `  • \`${d.branch}\` by ${d.actor} — ${time}\n    <${d.runUrl}|View run>\n`;
+        message += `  • \`${d.branch}\` by ${d.actor} — ${time}\n    :memo: \`${d.headSha}\` ${d.commitMsg}\n    <${d.runUrl}|View run>\n`;
       }
       message += "\n";
     }
