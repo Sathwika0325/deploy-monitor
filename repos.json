@@ -17,6 +17,8 @@
     { "name": "sls-api-token-validator", "workflow": "deploy.yml" },
     { "name": "sls-ledger-automation", "workflow": "deploy.yml" },
     { "name": "sls-order-shipments-api", "workflow": "deploy.yml" },
-    { "name": "sls-ledger-api", "workflow": "deploy.yml" }
+    { "name": "sls-ledger-api", "workflow": "deploy.yml" },
+    { "name": "sls-order-pricing-api", "workflow": "deploy.yml" },
+    { "name": "order-intake", "workflow": "deploy.yml" }
   ]
 }
