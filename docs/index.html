@@ -1,185 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deploy Monitor — Live Dashboard</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
-        .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 2rem; border-bottom: 1px solid #334155; text-align: center; }
-        .header h1 { font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #3b82f6, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .header p { color: #64748b; font-size: 0.85rem; margin-top: 0.3rem; }
-        .stats { display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
-        .stat { text-align: center; cursor: pointer; padding: 0.5rem 1rem; border-radius: 8px; transition: background 0.2s; }
-        .stat:hover { background: rgba(59,130,246,0.1); }
-        .stat-value { font-size: 1.8rem; font-weight: 800; color: #f1f5f9; }
-        .stat-label { font-size: 0.7rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-        .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-        .controls input { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; width: 250px; }
-        .controls input::placeholder { color: #64748b; }
-        .last-updated { font-size: 0.75rem; color: #64748b; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
-        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.2rem; transition: border-color 0.2s; }
-        .card:hover { border-color: #3b82f6; }
-        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
-        .card-name { font-size: 0.9rem; font-weight: 600; color: #f1f5f9; word-break: break-all; }
-        .card-badge { font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 12px; font-weight: 600; white-space: nowrap; }
-        .badge-fresh { background: rgba(16,185,129,0.15); color: #10b981; }
-        .badge-stale { background: rgba(245,158,11,0.15); color: #f59e0b; }
-        .badge-old { background: rgba(239,68,68,0.15); color: #ef4444; }
-        .badge-unknown { background: rgba(100,116,139,0.15); color: #64748b; }
-        .card-meta { font-size: 0.78rem; color: #64748b; }
-        .card-meta span { display: block; margin-bottom: 0.3rem; }
-        .card-meta strong { color: #94a3b8; }
-        .empty-state { text-align: center; padding: 4rem 2rem; color: #64748b; }
-        .empty-state h2 { font-size: 1.2rem; color: #94a3b8; margin-bottom: 0.5rem; }
-        .loading { text-align: center; padding: 3rem; color: #64748b; }
-        .footer { text-align: center; padding: 2rem; color: #475569; font-size: 0.75rem; border-top: 1px solid #1e293b; margin-top: 2rem; }
-        /* Modal */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; align-items: center; justify-content: center; }
-        .modal-overlay.active { display: flex; }
-        .modal { background: #1e293b; border: 1px solid #334155; border-radius: 12px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto; padding: 2rem; }
-        .modal h2 { font-size: 1.2rem; margin-bottom: 1rem; color: #f1f5f9; }
-        .modal-close { float: right; background: none; border: none; color: #64748b; font-size: 1.5rem; cursor: pointer; }
-        .modal-close:hover { color: #f1f5f9; }
-        .repo-list { list-style: none; }
-        .repo-list li { padding: 0.5rem 0; border-bottom: 1px solid #0f172a; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; }
-        .repo-list li a { color: #93c5fd; text-decoration: none; }
-        .repo-list li a:hover { color: #3b82f6; text-decoration: underline; }
-        .repo-list .workflow-tag { color: #64748b; font-size: 0.72rem; background: #0f172a; padding: 0.15rem 0.5rem; border-radius: 4px; }
-        @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .stats { gap: 1rem; } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploy Freshness Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; padding: 24px; color: #333; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; color: #2f5496; }
+    .subtitle { color: #666; font-size: 0.85rem; margin-bottom: 20px; }
+    .stats { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .stat { padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .stat-fresh { background: #d1e7dd; color: #198754; }
+    .stat-aging { background: #fff3cd; color: #856404; }
+    .stat-stale { background: #f8d7da; color: #dc3545; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    th { background: #2f5496; color: white; padding: 10px 12px; text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 0.85rem; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover { background: #f8f9fa; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+    .repo-name { font-family: monospace; font-size: 0.8rem; }
+    .type-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 3px; background: #e9ecef; color: #495057; }
+    footer { margin-top: 20px; font-size: 0.75rem; color: #999; }
+  </style>
 </head>
 <body>
-    <div class="header">
-        <h1>🚀 Deploy Monitor</h1>
-        <p>Tracking deployments across 55 collaterate serverless/CDK repos</p>
-        <div class="stats">
-            <div class="stat" onclick="showRepoList('all')"><div class="stat-value" id="total-repos">55</div><div class="stat-label">Repos Monitored ▸</div></div>
-            <div class="stat" onclick="showRepoList('fresh')"><div class="stat-value" id="fresh-count">—</div><div class="stat-label">Fresh (< 7d)</div></div>
-            <div class="stat" onclick="showRepoList('stale')"><div class="stat-value" id="stale-count">—</div><div class="stat-label">Stale (7-30d)</div></div>
-            <div class="stat" onclick="showRepoList('old')"><div class="stat-value" id="old-count">—</div><div class="stat-label">Old (> 30d)</div></div>
-        </div>
-    </div>
+  <h1>Deploy Freshness Dashboard</h1>
+  <p class="subtitle">Monitoring 55 repos in collaterate org | Generated: 2026-08-23 13:36 UTC</p>
+  
+  <div class="stats">
+    <div class="stat stat-fresh">🟢 Fresh (&lt;7d): 0</div>
+    <div class="stat stat-aging">🟡 Aging (7-30d): 0</div>
+    <div class="stat stat-stale">🔴 Stale (30d+): 55</div>
+  </div>
 
-    <!-- Repo List Modal -->
-    <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal()">&times;</button>
-            <h2 id="modal-title">All Monitored Repos</h2>
-            <ul class="repo-list" id="modal-list"></ul>
-        </div>
-    </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Repo</th>
+        <th>Type</th>
+        <th>Last Deploy</th>
+        <th>Days Ago</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="repo-name">pace-portal</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-admin-by-request</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-api-router</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-supplier-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-file-manager</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ai-chatbot</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-pdp-product-configuration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-job-router</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">po-dashboard</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-product-feed</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">gutenberg-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-loyalty-system</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-ai-app</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-brochure-page-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-db-proxy-test</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-instant-proof-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-ui-library</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">instant-proof-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-event-handler</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">kohler-form-data-collector</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-smartpress-agent</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-site-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-job-visuals</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">jitbit-retry-relay</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-product-discovery</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">bit-os</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-hubspot-integration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-download-tracker</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-producer-2</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">mac-app-registry</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">postflight-telemetry</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-secure-storage</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">ledger-batch-page-custom-element</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-jwt-authorizer</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ab-testing</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-collaterate-api-auth</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-fairview-img-analyzer</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">dna-data-catalog</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-sku-central</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">dynamic-event-bus</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">smartpress-mcp-server</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-intl-shipping-hts-service</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">tbg-te-mcp-server</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-assets-information</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-smartpress-assets-manager</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-shopify-integration</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-ip-blocking</td>
+        <td><span class="type-tag">Serverless</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">ledger-template-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-order-pricing-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">order-detail-shipping-ui</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">collaterate-monitoring-reports</td>
+        <td><span class="type-tag">Serverless</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-api-token-validator</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ledger-automation</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-order-shipments-api</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+      <tr>
+        <td class="repo-name">sls-ledger-api</td>
+        <td><span class="type-tag">CDK</span></td>
+        <td>—</td>
+        <td>Never</td>
+        <td><span class="badge" style="background:#f8f9fa;color:#6c757d">Never</span></td>
+      </tr>
+    </tbody>
+  </table>
 
-    <div class="container">
-        <div class="controls">
-            <input type="text" id="search" placeholder="Search repos..." oninput="filterCards()">
-            <span class="last-updated" id="last-updated"></span>
-        </div>
-        <div id="content" class="loading">Loading deployment data...</div>
-    </div>
-    <div class="footer">
-        <p>Auto-updates daily at 8:00 AM CT via GitHub Actions | <a href="https://github.com/Sathwika0325/deploy-monitor" style="color:#3b82f6;text-decoration:none;">View Source</a></p>
-    </div>
-
-    <script>
-        const REPOS_URL = 'https://raw.githubusercontent.com/Sathwika0325/deploy-monitor/master/repos.json';
-        const STATE_URL = 'https://raw.githubusercontent.com/Sathwika0325/deploy-monitor/master/state.json';
-
-        let allCards = [];
-        let allRepos = [];
-
-        function showRepoList(filter) {
-            const modal = document.getElementById('modal');
-            const list = document.getElementById('modal-list');
-            const title = document.getElementById('modal-title');
-            let filtered = allCards.length > 0 ? allCards : allRepos.map(r => ({ name: r.name, workflow: r.workflow, days: null }));
-            if (filter === 'fresh') { filtered = filtered.filter(c => c.days !== null && c.days <= 7); title.textContent = `Fresh Repos — deployed < 7 days ago (${filtered.length})`; }
-            else if (filter === 'stale') { filtered = filtered.filter(c => c.days !== null && c.days > 7 && c.days <= 30); title.textContent = `Stale Repos — 7-30 days (${filtered.length})`; }
-            else if (filter === 'old') { filtered = filtered.filter(c => c.days === null || c.days > 30); title.textContent = `Old / No Data — > 30 days (${filtered.length})`; }
-            else { title.textContent = `All Monitored Repos (${filtered.length})`; }
-            list.innerHTML = filtered.map(r => `<li><a href="https://github.com/collaterate/${r.name}" target="_blank">${r.name}</a><span class="workflow-tag">${r.workflow}</span></li>`).join('');
-            modal.classList.add('active');
-        }
-        function closeModal() { document.getElementById('modal').classList.remove('active'); }
-
-        function daysSince(dateStr) {
-            if (!dateStr) return null;
-            return Math.floor((new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24));
-        }
-        function getBadge(days) {
-            if (days === null) return { class: 'badge-unknown', text: 'No data' };
-            if (days <= 7) return { class: 'badge-fresh', text: `${days}d ago` };
-            if (days <= 30) return { class: 'badge-stale', text: `${days}d ago` };
-            return { class: 'badge-old', text: `${days}d ago` };
-        }
-        function filterCards() {
-            const query = document.getElementById('search').value.toLowerCase();
-            document.querySelectorAll('.card').forEach(card => {
-                card.style.display = card.dataset.name.toLowerCase().includes(query) ? '' : 'none';
-            });
-        }
-
-        async function loadDashboard() {
-            try {
-                const [reposRes, stateRes] = await Promise.all([fetch(REPOS_URL), fetch(STATE_URL)]);
-                const reposData = await reposRes.json();
-                const stateData = await stateRes.json();
-                const repos = reposData.repos || [];
-                allRepos = repos;
-                let fresh = 0, stale = 0, old = 0;
-
-                const cards = repos.map(repo => {
-                    const state = stateData[repo.name];
-                    const lastChecked = state?.lastChecked;
-                    const lastRunId = state?.lastRunId;
-                    const days = daysSince(lastChecked);
-                    const badge = getBadge(days);
-                    if (days === null) old++;
-                    else if (days <= 7) fresh++;
-                    else if (days <= 30) stale++;
-                    else old++;
-                    return { name: repo.name, workflow: repo.workflow, lastChecked, lastRunId, days, badge };
-                });
-
-                cards.sort((a, b) => {
-                    if (a.days === null && b.days === null) return a.name.localeCompare(b.name);
-                    if (a.days === null) return 1;
-                    if (b.days === null) return -1;
-                    return a.days - b.days;
-                });
-                allCards = cards;
-
-                document.getElementById('total-repos').textContent = repos.length;
-                document.getElementById('fresh-count').textContent = fresh;
-                document.getElementById('stale-count').textContent = stale;
-                document.getElementById('old-count').textContent = old;
-                const anyChecked = cards.some(c => c.lastChecked);
-                document.getElementById('last-updated').textContent = anyChecked ? `Last check: ${new Date(cards.find(c=>c.lastChecked)?.lastChecked).toLocaleString()}` : 'Pending first run';
-
-                if (!anyChecked) {
-                    document.getElementById('content').innerHTML = `<div class="empty-state"><h2>⏳ Awaiting First Run</h2><p>The monitor hasn't completed its first check yet.<br>Once it runs (8:00 AM CT daily), deployment data will appear here.</p><p style="margin-top:1rem;font-size:0.8rem;">Click "Repos Monitored" above to see all ${repos.length} tracked repos.</p></div>`;
-                    return;
-                }
-
-                const grid = document.createElement('div');
-                grid.className = 'grid';
-                cards.forEach(card => {
-                    const el = document.createElement('div');
-                    el.className = 'card';
-                    el.dataset.name = card.name;
-                    el.innerHTML = `<div class="card-header"><div class="card-name">${card.name}</div><span class="card-badge ${card.badge.class}">${card.badge.text}</span></div><div class="card-meta"><span><strong>Workflow:</strong> ${card.workflow}</span>${card.lastChecked ? `<span><strong>Last deploy:</strong> ${new Date(card.lastChecked).toLocaleString()}</span>` : '<span>No deploys recorded yet</span>'}${card.lastRunId ? `<span><strong>Run:</strong> <a href="https://github.com/collaterate/${card.name}/actions/runs/${card.lastRunId}" target="_blank" style="color:#3b82f6;">#${card.lastRunId}</a></span>` : ''}</div>`;
-                    grid.appendChild(el);
-                });
-                document.getElementById('content').innerHTML = '';
-                document.getElementById('content').appendChild(grid);
-            } catch (err) {
-                document.getElementById('content').innerHTML = `<div class="empty-state"><h2>⚠️ Error Loading Data</h2><p>${err.message}</p></div>`;
-            }
-        }
-        loadDashboard();
-    </script>
+  <footer>
+    Auto-generated by deploy-monitor. Refreshed daily at 8:00 AM CT.
+  </footer>
 </body>
 </html>
