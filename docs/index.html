@@ -26,10 +26,13 @@
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
         .card-name { font-size: 0.9rem; font-weight: 600; color: #f1f5f9; word-break: break-all; }
         .card-badge { font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 12px; font-weight: 600; white-space: nowrap; }
+        .badge-failing { background: rgba(239,68,68,0.2); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
         .badge-fresh { background: rgba(16,185,129,0.15); color: #10b981; }
         .badge-stale { background: rgba(245,158,11,0.15); color: #f59e0b; }
         .badge-old { background: rgba(239,68,68,0.15); color: #ef4444; }
         .badge-unknown { background: rgba(100,116,139,0.15); color: #64748b; }
+        .new-tag { font-size: 0.6rem; background: rgba(251,191,36,0.2); color: #fbbf24; padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.4rem; animation: blink 2s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
         .card-meta { font-size: 0.78rem; color: #64748b; }
         .card-meta span { display: block; margin-bottom: 0.3rem; }
         .card-meta strong { color: #94a3b8; }
@@ -109,11 +112,29 @@
             if (!dateStr) return null;
             return Math.floor((new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24));
         }
-        function getBadge(days) {
+        function getBadge(days, state) {
+            // If repo has a recent failure that's newer than last success, show failing
+            if (state?.lastFailedAt && state?.lastChecked) {
+                if (new Date(state.lastFailedAt) > new Date(state.lastChecked)) {
+                    return { class: 'badge-failing', text: '⚠️ Failing' };
+                }
+            }
             if (days === null) return { class: 'badge-unknown', text: 'No data' };
             if (days <= 7) return { class: 'badge-fresh', text: `${days}d ago` };
             if (days <= 30) return { class: 'badge-stale', text: `${days}d ago` };
             return { class: 'badge-old', text: `${days}d ago` };
+        }
+        function isNewStatus(state) {
+            // Check if wasStaleNotified was just set (within last 24h of lastChecked)
+            if (state?.lastFailedAt) {
+                const failAge = daysSince(state.lastFailedAt);
+                if (failAge <= 1) return '🆕 just failed';
+            }
+            if (state?.wasStaleNotified) {
+                const checkAge = daysSince(state.lastChecked);
+                if (checkAge <= 1) return '🆕 just went stale';
+            }
+            return null;
         }
         function filterCards() {
             const query = document.getElementById('search').value.toLowerCase();
@@ -132,16 +153,18 @@
                 let fresh = 0, stale = 0, old = 0;
 
                 const cards = repos.map(repo => {
-                    const state = stateData[repo.name];
-                    const lastChecked = state?.lastChecked;
-                    const lastRunId = state?.lastRunId;
+                    const state = stateData[repo.name] || {};
+                    const lastChecked = state.lastChecked;
+                    const lastRunId = state.lastRunId;
                     const days = daysSince(lastChecked);
-                    const badge = getBadge(days);
-                    if (days === null) old++;
+                    const badge = getBadge(days, state);
+                    const newTag = isNewStatus(state);
+                    if (badge.class === 'badge-failing') fresh++; // count separately if needed
+                    else if (days === null) old++;
                     else if (days <= 7) fresh++;
                     else if (days <= 30) stale++;
                     else old++;
-                    return { name: repo.name, workflow: repo.workflow, lastChecked, lastRunId, days, badge };
+                    return { name: repo.name, workflow: repo.workflow, lastChecked, lastRunId, days, badge, newTag, state };
                 });
 
                 cards.sort((a, b) => {
@@ -170,7 +193,7 @@
                     const el = document.createElement('div');
                     el.className = 'card';
                     el.dataset.name = card.name;
-                    el.innerHTML = `<div class="card-header"><div class="card-name">${card.name}</div><span class="card-badge ${card.badge.class}">${card.badge.text}</span></div><div class="card-meta"><span><strong>Workflow:</strong> ${card.workflow}</span>${card.lastChecked ? `<span><strong>Last deploy:</strong> ${new Date(card.lastChecked).toLocaleString()}</span>` : '<span>No deploys recorded yet</span>'}${card.lastRunId ? `<span><strong>Run:</strong> <a href="https://github.com/collaterate/${card.name}/actions/runs/${card.lastRunId}" target="_blank" style="color:#3b82f6;">#${card.lastRunId}</a></span>` : ''}</div>`;
+                    el.innerHTML = `<div class="card-header"><div class="card-name">${card.name}${card.newTag ? `<span class="new-tag">${card.newTag}</span>` : ''}</div><span class="card-badge ${card.badge.class}">${card.badge.text}</span></div><div class="card-meta"><span><strong>Workflow:</strong> ${card.workflow}</span>${card.lastChecked ? `<span><strong>Last deploy:</strong> ${new Date(card.lastChecked).toLocaleString()}</span>` : '<span>No deploys recorded yet</span>'}${card.lastRunId ? `<span><strong>Run:</strong> <a href="https://github.com/collaterate/${card.name}/actions/runs/${card.lastRunId}" target="_blank" style="color:#3b82f6;">#${card.lastRunId}</a></span>` : ''}${card.state?.lastFailedAt ? `<span style="color:#ef4444;"><strong>Last failure:</strong> ${new Date(card.state.lastFailedAt).toLocaleString()}</span>` : ''}</div>`;
                     grid.appendChild(el);
                 });
                 document.getElementById('content').innerHTML = '';

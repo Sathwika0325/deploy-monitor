@@ -26,6 +26,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_MONITOR_PAT }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_USER_ID: "U05PV4J1C3D"
+          SLACK_ALERT_CHANNEL: "C0BS6F600BW"
         run: node check-deploys.js
 
       - name: Run staleness check (weekly alert)
