@@ -78,6 +78,27 @@ gh workflow run deploy-monitor.yml
 
 Or from GitHub UI: Actions → Deploy Monitor → Run workflow
 
+## Live Dashboard
+
+**URL:** https://sathwika0325.github.io/deploy-monitor/
+
+The dashboard shows:
+- Real-time deployment freshness for all 55 repos
+- Color-coded badges (Fresh = green, Stale = yellow, Old = red)
+- Click "Repos Monitored" to see the full list with GitHub links
+- Search/filter to find specific repos
+- Direct links to GitHub Actions runs
+
+The dashboard reads `state.json` and `repos.json` directly from the repo on every page load — no server needed.
+
+## How to Trigger a Manual Check
+
+```bash
+gh workflow run deploy-monitor.yml --repo Sathwika0325/deploy-monitor --ref master
+```
+
+This runs the checker immediately instead of waiting for the daily 8 AM CT cron.
+
 ## Files
 
 | File | Purpose |
@@ -86,6 +107,7 @@ Or from GitHub UI: Actions → Deploy Monitor → Run workflow
 | `state.json` | Last-seen successful run ID per repo (auto-updated) |
 | `check-deploys.js` | The check + notify logic (Node.js 20, no dependencies) |
 | `.github/workflows/deploy-monitor.yml` | Daily cron schedule |
+| `docs/index.html` | Live dashboard (GitHub Pages) |
 
 ## Adding/removing repos
 
