@@ -1,1 +1,131 @@
-{}
+{
+  "pace-portal": {},
+  "sls-admin-by-request": {
+    "wasStaleNotified": true
+  },
+  "sls-api-router": {},
+  "sls-supplier-service": {
+    "wasStaleNotified": true
+  },
+  "sls-file-manager": {
+    "wasStaleNotified": true
+  },
+  "sls-ai-chatbot": {},
+  "sls-pdp-product-configuration": {},
+  "sls-job-router": {},
+  "po-dashboard": {},
+  "sls-product-feed": {},
+  "gutenberg-custom-element": {},
+  "sls-loyalty-system": {
+    "lastRunId": 28976866290,
+    "lastChecked": "2026-08-23T14:32:00.550Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 24530550939,
+    "lastFailedAt": "2026-04-16T19:49:34Z"
+  },
+  "smartpress-ai-app": {},
+  "smartpress-brochure-page-custom-element": {},
+  "sls-db-proxy-test": {},
+  "sls-instant-proof-service": {
+    "lastRunId": 32415452350,
+    "lastChecked": "2026-08-23T14:32:01.831Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 32415534758,
+    "lastFailedAt": "2026-08-20T20:42:50Z"
+  },
+  "collaterate-ui-library": {},
+  "instant-proof-ui": {
+    "lastRunId": 27517758692,
+    "lastChecked": "2026-08-23T14:32:02.740Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 23921514118,
+    "lastFailedAt": "2026-04-02T20:54:43Z"
+  },
+  "sls-event-handler": {
+    "lastRunId": 28197916631,
+    "lastChecked": "2026-08-23T14:32:03.523Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 18881184473,
+    "lastFailedAt": "2025-10-28T16:05:09Z"
+  },
+  "kohler-form-data-collector": {},
+  "sls-smartpress-agent": {},
+  "sls-site-service": {
+    "lastRunId": 28477527502,
+    "lastChecked": "2026-08-23T14:32:04.620Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 28476568023,
+    "lastFailedAt": "2026-06-30T21:20:08Z"
+  },
+  "sls-job-visuals": {},
+  "jitbit-retry-relay": {},
+  "sls-product-discovery": {},
+  "bit-os": {
+    "lastRunId": 29865243510,
+    "lastChecked": "2026-08-23T14:32:05.720Z",
+    "wasStaleNotified": false
+  },
+  "sls-hubspot-integration": {},
+  "sls-download-tracker": {},
+  "collaterate-producer-2": {},
+  "mac-app-registry": {},
+  "postflight-telemetry": {},
+  "collaterate-secure-storage": {},
+  "ledger-batch-page-custom-element": {
+    "wasStaleNotified": true
+  },
+  "sls-jwt-authorizer": {},
+  "sls-ab-testing": {},
+  "sls-collaterate-api-auth": {},
+  "sls-fairview-img-analyzer": {},
+  "dna-data-catalog": {},
+  "sls-sku-central": {},
+  "dynamic-event-bus": {},
+  "smartpress-mcp-server": {},
+  "sls-intl-shipping-hts-service": {},
+  "tbg-te-mcp-server": {},
+  "sls-assets-information": {},
+  "sls-smartpress-assets-manager": {},
+  "sls-shopify-integration": {},
+  "collaterate-ip-blocking": {},
+  "ledger-template-ui": {
+    "lastFailedRunId": 32422791138,
+    "lastFailedAt": "2026-08-20T22:08:12Z",
+    "wasStaleNotified": true
+  },
+  "sls-order-pricing-ui": {
+    "lastFailedRunId": 32421506449,
+    "lastFailedAt": "2026-08-20T21:51:55Z",
+    "wasStaleNotified": true
+  },
+  "order-detail-shipping-ui": {
+    "lastRunId": 18132577795,
+    "lastChecked": "2026-08-23T14:32:10.674Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 32421507198,
+    "lastFailedAt": "2026-08-20T21:53:35Z"
+  },
+  "collaterate-monitoring-reports": {},
+  "sls-api-token-validator": {
+    "lastRunId": 19504040971,
+    "lastChecked": "2026-08-23T14:32:11.478Z",
+    "wasStaleNotified": false
+  },
+  "sls-ledger-automation": {
+    "lastRunId": 26975443324,
+    "lastChecked": "2026-08-23T14:32:12.168Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 26964036705,
+    "lastFailedAt": "2026-06-04T16:10:17Z"
+  },
+  "sls-order-shipments-api": {
+    "lastRunId": 21214168382,
+    "lastChecked": "2026-08-23T14:32:12.931Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 19502129449,
+    "lastFailedAt": "2025-11-19T13:00:41Z"
+  },
+  "sls-ledger-api": {
+    "wasStaleNotified": true
+  }
+}
