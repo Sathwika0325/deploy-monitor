@@ -135,8 +135,9 @@
                 document.getElementById('fresh-count').textContent = fresh;
                 document.getElementById('stale-count').textContent = stale;
                 document.getElementById('old-count').textContent = old + unknown;
+                const anyChecked = cards.some(c => c.lastChecked);
                 document.getElementById('last-updated').textContent = 
-                    `Last check: ${lastChecked ? new Date().toLocaleDateString() : 'Pending first run'}`;
+                    anyChecked ? `Last check: ${new Date().toLocaleDateString()}` : 'Pending first run';
 
                 // Render cards
                 const grid = document.createElement('div');
