@@ -39,6 +39,12 @@ jobs:
       - name: Generate freshness dashboard
         run: node generate-dashboard.js
 
+      - name: Post dashboard to Slack channel
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_DASHBOARD_CHANNEL: ${{ secrets.SLACK_DASHBOARD_CHANNEL }}
+        run: node post-dashboard.js
+
       - name: Commit updated state + dashboard
         run: |
           git config user.name "deploy-monitor[bot]"
