@@ -2,178 +2,236 @@
 
 ## Overview
 
-A **zero-dependency, GitHub-native deployment monitoring system** that watches 55+ serverless/CDK repositories in the `collaterate` GitHub organization and:
-- Sends private Slack DMs when new successful deployments are detected
-- Posts a daily freshness dashboard to a team Slack channel
-- Alerts on stale repos (no deploy in 30+ days)
-- Auto-discovers new repos with deploy workflows weekly
+A **zero-dependency, GitHub-native deployment monitoring system** that watches 17 serverless/CDK
+repositories in the `collaterate` GitHub organization and:
 
-Runs entirely on GitHub Actions. No AWS, no servers, no local machine required.
+1. Sends a **private Slack DM** when new successful deployments are detected
+2. Sends **🔴 failure alerts** to `#deploy-dashboard-channel` when deploys fail
+3. Sends **⚠️ staleness alerts** when a repo crosses 30 days without a deploy
+4. Serves a **live dark-themed dashboard** at https://sathwika0325.github.io/deploy-monitor/
+
+Runs entirely on GitHub Actions (no AWS, no servers, no local machine required).
 
 ---
 
-## System Architecture
+## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│              GitHub Actions (Daily at 8AM CT)                        │
-│  ┌───────────────────────────────────────────────────────────────┐  │
-│  │ 1. check-deploys.js                                           │  │
-│  │    • Query GitHub Actions API for each of 55 repos            │  │
-│  │    • Compare latest run ID vs state.json                      │  │
-│  │    • New deploys → Slack DM to you (with commit message)      │  │
-│  │    • Update state.json                                        │  │
-│  │                                                               │  │
-│  │ 2. check-staleness.js                                         │  │
-│  │    • Compare state.json timestamps vs 30-day threshold        │  │
-│  │    • Once a week (Monday) → Slack DM with stale repo list     │  │
-│  │                                                               │  │
-│  │ 3. generate-dashboard.js                                      │  │
-│  │    • Read state.json → produce docs/index.html                │  │
-│  │    • Color-coded freshness table (green/yellow/red)           │  │
-│  │                                                               │  │
-│  │ 4. post-dashboard.js                                          │  │
-│  │    • Post inline summary to #deploy-dashboard channel         │  │
-│  │    • Shows stale + aging repos individually, fresh count      │  │
-│  │                                                               │  │
-│  │ 5. Commit state.json + docs/ → push to repo                  │  │
-│  └───────────────────────────────────────────────────────────────┘  │
-│                                                                     │
-│              GitHub Actions (Weekly, Sundays 9AM CT)                 │
-│  ┌───────────────────────────────────────────────────────────────┐  │
-│  │ discover-repos.js                                             │  │
-│  │    • Scan all collaterate org repos for deploy workflows      │  │
-│  │    • Print new discoveries to Actions log                     │  │
-│  │    • Slack DM if new repos found                              │  │
-│  │    • Flag stale/missing entries in log                        │  │
-│  └───────────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────┐
+│  GitHub Actions cron (daily 8AM CT) or manual trigger                    │
+│                                                                          │
+│  ┌────────────────────────────────────────────────────────────────────┐  │
+│  │ 1. CHECKOUT repo (state.json = last-seen run IDs)                  │  │
+│  │                                                                    │  │
+│  │ 2. RUN check-deploys.js:                                           │  │
+│  │    For each of 17 repos:                                           │  │
+│  │      ├─ GET /workflows/{name}/runs?status=success (find new)       │  │
+│  │      ├─ GET /workflows/{name}/runs?status=failure (find failures)  │  │
+│  │      ├─ Compare against state.json                                 │  │
+│  │      ├─ Check staleness threshold (30 days)                        │  │
+│  │      └─ Update state.json                                          │  │
+│  │                                                                    │  │
+│  │ 3. NOTIFY:                                                         │  │
+│  │    ├─ New successes → Slack DM to you (U05PV4J1C3D)               │  │
+│  │    ├─ New failures → #deploy-dashboard-channel (C0BS6F600BW)      │  │
+│  │    └─ Staleness crossings → #deploy-dashboard-channel             │  │
+│  │                                                                    │  │
+│  │ 4. COMMIT state.json back to repo                                  │  │
+│  └────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Live Dashboard (GitHub Pages):
+  • Reads repos.json + state.json from repo on every page load
+  • No server needed — purely client-side JavaScript
+  • Shows freshness badges, failure indicators, search, modal repo list
+  • URL: https://sathwika0325.github.io/deploy-monitor/
 ```
 
 ---
 
-## Files
+## Alert Types & Routing
 
-| File | Purpose |
-|---|---|
-| `check-deploys.js` | Checks for new successful deploys, sends DM with commit message |
-| `check-staleness.js` | Weekly staleness alert (configurable threshold + day) |
-| `generate-dashboard.js` | Generates static HTML dashboard at `docs/index.html` |
-| `post-dashboard.js` | Posts inline freshness summary to `#deploy-dashboard` channel |
-| `discover-repos.js` | Weekly auto-discovery of new deploy repos (read-only, log + DM) |
-| `repos.json` | List of 55 monitored repos + their deploy workflow filenames |
-| `state.json` | Last-seen run ID + timestamp per repo (auto-updated) |
-| `docs/index.html` | Static HTML dashboard (auto-generated daily) |
-| `.github/workflows/deploy-monitor.yml` | Daily cron (8AM CT) |
-| `.github/workflows/discover-repos.yml` | Weekly cron (Sunday 9AM CT) |
+| Alert | Trigger | Destination | Frequency |
+|-------|---------|-------------|-----------|
+| 🚀 Success | New successful workflow run detected | Slack DM (private, only you) | Every run |
+| 🔴 Failure | New failed workflow run detected | #deploy-dashboard-channel | Every run (new only) |
+| ⚠️ Staleness | Repo crosses 30-day threshold | #deploy-dashboard-channel | Once per crossing |
 
----
+### Duplicate Prevention
 
-## Notifications
-
-| What | Where | When |
-|---|---|---|
-| New deploy detected | Slack DM (only you) | Immediately on daily check |
-| Stale repos alert | Slack DM (only you) | Weekly (Monday) |
-| Freshness dashboard | `#deploy-dashboard` channel (team) | Daily |
-| New repos discovered | Slack DM (only you) | Weekly (Sunday), only if found |
+- **Successes:** Tracked via `lastRunId` — only runs with ID higher than stored are reported
+- **Failures:** Tracked via `lastFailedRunId` — same logic
+- **Staleness:** Tracked via `wasStaleNotified` flag — set to true on first alert, reset when repo deploys again
 
 ---
 
-## Secrets (GitHub Actions)
+## Monitored Repositories (17)
 
-| Secret | Value | Where to get it |
-|---|---|---|
-| `DEPLOY_MONITOR_PAT` | Fine-grained PAT (Actions:Read, Contents:Read, Metadata:Read) | github.com/settings/personal-access-tokens |
-| `SLACK_BOT_TOKEN` | `xoxb-...` bot token (scopes: chat:write, files:write) | api.slack.com/apps → Deploy Monitor → OAuth |
-| `SLACK_DASHBOARD_CHANNEL` | Channel ID for #deploy-dashboard (e.g. `C0BS6F600BW`) | Slack → channel details → bottom |
+| # | Repository | Workflow File | Type |
+|---|---|---|---|
+| 1 | sls-admin-by-request | aws-deploy.yml | CDK |
+| 2 | sls-supplier-service | aws-deploy.yml | CDK |
+| 3 | sls-file-manager | aws-deploy.yml | CDK |
+| 4 | sls-loyalty-system | aws-deploy.yml | CDK |
+| 5 | sls-instant-proof-service | aws-deploy.yml | CDK |
+| 6 | instant-proof-ui | aws.yml | CDK |
+| 7 | sls-event-handler | aws-deploy.yml | CDK |
+| 8 | sls-site-service | aws_deploy.yml | CDK |
+| 9 | bit-os | aws-deploy.yml | CDK |
+| 10 | ledger-batch-page-custom-element | CI.yml | CDK |
+| 11 | ledger-template-ui | CI.yml | Serverless |
+| 12 | sls-order-pricing-ui | CI.yml | Serverless |
+| 13 | order-detail-shipping-ui | CI.yml | Serverless |
+| 14 | sls-api-token-validator | deploy.yml | Serverless |
+| 15 | sls-ledger-automation | deploy.yml | Serverless |
+| 16 | sls-order-shipments-api | deploy.yml | Serverless |
+| 17 | sls-ledger-api | deploy.yml | Serverless |
+
+**Note:** The collaterate org has 55+ repos with deploy workflows, but only 17 are
+accessible to the monitoring account (Sathwika0325) due to team-based repository
+permissions. Additional repos can be added if access is granted.
 
 ---
 
-## Configuration
+## State Tracking (`state.json`)
 
-| Setting | Location | Default |
-|---|---|---|
-| Check frequency | `deploy-monitor.yml` cron | Daily 8AM CT |
-| Discovery frequency | `discover-repos.yml` cron | Sunday 9AM CT |
-| Stale threshold (days) | `check-staleness.js` env `STALE_DAYS` | 30 |
-| Staleness alert day | `check-staleness.js` env `SUMMARY_DAY` | 1 (Monday) |
-| Your Slack user ID | All scripts, env `SLACK_USER_ID` | U05PV4J1C3D |
+Each repo has the following fields:
+
+| Field | Type | Purpose |
+|-------|------|---------|
+| `lastRunId` | number | Last successful run ID seen (prevents duplicate success alerts) |
+| `lastChecked` | ISO string | Timestamp of last successful deploy (used for freshness) |
+| `lastFailedRunId` | number | Last failed run ID seen (prevents duplicate failure alerts) |
+| `lastFailedAt` | ISO string | Timestamp of last failure (shown on dashboard) |
+| `wasStaleNotified` | boolean | Prevents repeat staleness alerts (resets on new deploy) |
 
 ---
 
-## How to Get Fresh Data Locally
+## Live Dashboard Features
 
-**Using GitHub Desktop (easiest — one button):**
-1. Open GitHub Desktop
-2. Select the `deploy-monitor` repository
-3. Click **"Fetch origin"** (or it auto-fetches)
-4. Click **"Pull"** if there are changes
-5. Open `docs/index.html` in your browser
+**URL:** https://sathwika0325.github.io/deploy-monitor/
 
-**Using terminal:**
+- **Dark modern UI** with gradient accents
+- **KPI stats bar** — clickable (Fresh / Stale / Old counts)
+- **Click "Repos Monitored"** → modal popup with full repo list + search filter
+- **Search bar** to filter cards by repo name
+- **Color-coded badges:**
+  - 🟢 Fresh (deployed < 7 days ago)
+  - 🟡 Stale (7-30 days)
+  - 🔴 Old (> 30 days)
+  - ⚠️ Failing (latest failure newer than latest success)
+- **🆕 tags** on repos that just failed or just went stale (within 24h)
+- **Last failure timestamp** shown on failing repo cards
+- **Direct links** to GitHub Actions runs
+- **Auto-updates** — reads state.json live from repo on every page load
+
+The dashboard is a static HTML file served via GitHub Pages. It is NOT
+overwritten by the workflow — only state.json is updated.
+
+---
+
+## File Structure
+
+```
+deploy-monitor/
+├── .github/workflows/
+│   └── deploy-monitor.yml     ← Daily cron + manual trigger
+├── docs/
+│   └── index.html             ← Live dashboard (GitHub Pages, NOT auto-generated)
+├── check-deploys.js           ← Main script: success/failure/staleness detection + Slack
+├── repos.json                 ← Config: 17 repos + workflow filenames
+├── state.json                 ← State: auto-updated by workflow runs
+├── README.md                  ← Quick-start guide
+└── DOCUMENTATION.md           ← This file
+```
+
+---
+
+## Setup & Secrets
+
+### GitHub Secrets (in Sathwika0325/deploy-monitor repo)
+
+| Secret | Purpose |
+|--------|---------|
+| `DEPLOY_MONITOR_PAT` | Classic PAT with `repo` scope (from Sathwika0325 account) |
+| `SLACK_BOT_TOKEN` | Slack Bot OAuth Token (`xoxb-...`) with `chat:write` scope |
+
+### Slack Configuration
+
+- **Bot name:** Deploy Monitor
+- **DM recipient:** U05PV4J1C3D (Sathwika)
+- **Alert channel:** C0BS6F600BW (#deploy-dashboard-channel)
+- **Required:** Bot must be invited to the channel (`/invite @Deploy Monitor`)
+
+### GitHub Pages
+
+- **Source:** `/docs` folder on `master` branch
+- **URL:** https://sathwika0325.github.io/deploy-monitor/
+- **Important:** The workflow does NOT modify `docs/index.html` — only `state.json`
+
+---
+
+## Manual Operations
+
+### Trigger a check immediately
 ```bash
-cd C:\Applications\eclipse\workspace\deploy-monitor
-git pull
-start docs\index.html
+gh workflow run deploy-monitor.yml --repo Sathwika0325/deploy-monitor --ref master
 ```
 
-**Or just check Slack** — the `#deploy-dashboard` channel has the latest summary posted daily. No pulling needed.
+### Reset state (force re-detection of all deploys)
+```bash
+cd deploy-monitor
+echo '{}' > state.json
+git add state.json
+git commit -m "reset state"
+git push
+# Then trigger a run
+```
 
----
-
-## Adding/Removing Repos
-
-**Add a new repo:**
-Edit `repos.json`, add:
+### Add a new repo to monitor
+Edit `repos.json`:
 ```json
 { "name": "my-new-repo", "workflow": "aws-deploy.yml" }
 ```
-Push the change. The next daily run will start monitoring it.
+Find the workflow filename by checking `.github/workflows/` in that repo.
 
-**Find the workflow filename:**
-Check `.github/workflows/` in that repo for files containing `cdk deploy` or `sls deploy`.
-
-**Auto-discovery:**
-Every Sunday, `discover-repos.js` scans the org and logs any new repos with deploy workflows. Check the Actions log or wait for the Slack DM.
-
----
-
-## Security Model
-
-| Component | Visibility |
-|---|---|
-| This repo (Sathwika0325/deploy-monitor) | Private — only you |
-| GitHub PAT | Read-only, encrypted as repo secret |
-| Slack Bot Token | Encrypted as repo secret |
-| Deploy DM notifications | Private — only you |
-| Dashboard channel | Your team (whoever is in #deploy-dashboard) |
-| Staleness/discovery alerts | Private — only you |
+### Change check frequency
+Edit the cron in `.github/workflows/deploy-monitor.yml`:
+- Daily 8AM CT: `0 13 * * *` (current)
+- Every 6 hours: `0 */6 * * *`
+- Twice daily: `0 13,22 * * *`
 
 ---
 
 ## Troubleshooting
 
-**Q: Dashboard not updating in Slack?**
-- Check Actions tab: https://github.com/Sathwika0325/deploy-monitor/actions
-- Look at the latest run logs for errors
+| Problem | Cause | Fix |
+|---------|-------|-----|
+| All repos show 404 | PAT expired or wrong account | Create new classic token from org member account |
+| Some repos 404, others work | No access to those repos | Request team access or remove from repos.json |
+| Slack DM not received | Bot token expired/revoked | Regenerate in api.slack.com/apps, update secret |
+| Channel alert fails "channel_not_found" | Bot not invited to channel | Type `/invite @Deploy Monitor` in channel |
+| Dashboard shows old data | Waiting for next run | Trigger manually or wait for daily cron |
+| Dashboard overwritten to basic HTML | generate-dashboard.js running | Remove that step from workflow (already done) |
+| "Infinity days" in staleness alert | Repo has no successful deploy recorded | Normal for first run or repos with no access |
 
-**Q: Not getting DM notifications?**
-- Verify `SLACK_BOT_TOKEN` secret is current (tokens can expire if app is reinstalled)
-- Check the Actions run log for Slack API errors
+---
 
-**Q: A repo was added but no notifications?**
-- Verify the workflow filename in `repos.json` matches exactly
-- Check if the repo has had any successful workflow runs
+## Security & Privacy
 
-**Q: Want to change the check frequency?**
-- Edit cron in `.github/workflows/deploy-monitor.yml`
-- Examples: Every 6h: `0 */6 * * *` | Twice daily: `0 8,17 * * *`
+| Component | Visibility |
+|-----------|-----------|
+| This repo (Sathwika0325/deploy-monitor) | Public |
+| GitHub PAT | Stored as encrypted repo secret |
+| Slack Bot Token | Stored as encrypted repo secret |
+| Success DM notifications | Only you can see |
+| Channel alerts | Anyone in #deploy-dashboard-channel |
+| Dashboard | Public (anyone with URL) |
+| Source code | Public (anyone can see) |
 
-**Q: PAT expired?**
-- Recreate at github.com/settings/personal-access-tokens
-- Update: `gh secret set DEPLOY_MONITOR_PAT --repo Sathwika0325/deploy-monitor`
+**Do not** put tokens, passwords, or sensitive data in the code — the repo is public.
 
 ---
 
 *Last updated: August 23, 2026*
+*Created by: Naga Sathwika*
