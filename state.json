@@ -35,8 +35,8 @@
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
-    "lastRunId": 27517758692,
-    "lastChecked": "2026-08-23T14:56:08.442Z",
+    "lastRunId": 33192177140,
+    "lastChecked": "2026-08-28T22:58:19.640Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 23921514118,
     "lastFailedAt": "2026-04-02T20:54:43Z"
@@ -61,8 +61,8 @@
   "jitbit-retry-relay": {},
   "sls-product-discovery": {},
   "bit-os": {
-    "lastRunId": 29865243510,
-    "lastChecked": "2026-08-23T14:56:11.448Z",
+    "lastRunId": 33185517607,
+    "lastChecked": "2026-08-28T22:58:22.137Z",
     "wasStaleNotified": false
   },
   "sls-hubspot-integration": {},
