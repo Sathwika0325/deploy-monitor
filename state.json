@@ -27,11 +27,11 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 32415452350,
-    "lastChecked": "2026-08-23T14:56:07.367Z",
+    "lastRunId": 33534302679,
+    "lastChecked": "2026-09-01T17:16:03.532Z",
     "wasStaleNotified": false,
-    "lastFailedRunId": 32415534758,
-    "lastFailedAt": "2026-08-20T20:42:50Z"
+    "lastFailedRunId": 33533972535,
+    "lastFailedAt": "2026-09-01T16:54:19Z"
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
