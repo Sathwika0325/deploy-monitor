@@ -115,8 +115,8 @@
     "lastRunId": 26975443324,
     "lastChecked": "2026-08-23T14:56:18.358Z",
     "wasStaleNotified": false,
-    "lastFailedRunId": 26964036705,
-    "lastFailedAt": "2026-06-04T16:10:17Z"
+    "lastFailedRunId": 35015830887,
+    "lastFailedAt": "2026-09-15T19:49:58Z"
   },
   "sls-order-shipments-api": {
     "lastRunId": 21214168382,
