@@ -19,7 +19,7 @@
   "sls-loyalty-system": {
     "lastRunId": 28976866290,
     "lastChecked": "2026-08-23T14:56:05.750Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 24530550939,
     "lastFailedAt": "2026-04-16T19:49:34Z"
   },
@@ -27,11 +27,11 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 33534302679,
-    "lastChecked": "2026-09-01T17:16:03.532Z",
+    "lastRunId": 35754607846,
+    "lastChecked": "2026-09-22T17:35:10.383Z",
     "wasStaleNotified": false,
-    "lastFailedRunId": 33533972535,
-    "lastFailedAt": "2026-09-01T16:54:19Z"
+    "lastFailedRunId": 35753222166,
+    "lastFailedAt": "2026-09-22T16:18:57Z"
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
@@ -44,7 +44,7 @@
   "sls-event-handler": {
     "lastRunId": 28197916631,
     "lastChecked": "2026-08-23T14:56:09.262Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 18881184473,
     "lastFailedAt": "2025-10-28T16:05:09Z"
   },
@@ -53,7 +53,7 @@
   "sls-site-service": {
     "lastRunId": 28477527502,
     "lastChecked": "2026-08-23T14:56:10.357Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 28476568023,
     "lastFailedAt": "2026-06-30T21:20:08Z"
   },
@@ -101,7 +101,7 @@
   "order-detail-shipping-ui": {
     "lastRunId": 18132577795,
     "lastChecked": "2026-08-23T14:56:16.754Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 32421507198,
     "lastFailedAt": "2026-08-20T21:53:35Z"
   },
@@ -109,19 +109,19 @@
   "sls-api-token-validator": {
     "lastRunId": 19504040971,
     "lastChecked": "2026-08-23T14:56:17.528Z",
-    "wasStaleNotified": false
+    "wasStaleNotified": true
   },
   "sls-ledger-automation": {
     "lastRunId": 26975443324,
     "lastChecked": "2026-08-23T14:56:18.358Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 35394658933,
     "lastFailedAt": "2026-09-18T21:02:29Z"
   },
   "sls-order-shipments-api": {
     "lastRunId": 21214168382,
     "lastChecked": "2026-08-23T14:56:19.285Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 19502129449,
     "lastFailedAt": "2025-11-19T13:00:41Z"
   },
@@ -136,7 +136,7 @@
   "order-intake": {
     "lastRunId": 32290214047,
     "lastChecked": "2026-08-23T15:16:47.840Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 32176017993,
     "lastFailedAt": "2026-08-18T19:21:34Z"
   }
