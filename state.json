@@ -37,7 +37,7 @@
   "instant-proof-ui": {
     "lastRunId": 33192177140,
     "lastChecked": "2026-08-28T22:58:19.640Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 23921514118,
     "lastFailedAt": "2026-04-02T20:54:43Z"
   },
@@ -63,7 +63,7 @@
   "bit-os": {
     "lastRunId": 33185517607,
     "lastChecked": "2026-08-28T22:58:22.137Z",
-    "wasStaleNotified": false
+    "wasStaleNotified": true
   },
   "sls-hubspot-integration": {},
   "sls-download-tracker": {},
