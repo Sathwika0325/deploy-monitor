@@ -51,9 +51,9 @@
   "kohler-form-data-collector": {},
   "sls-smartpress-agent": {},
   "sls-site-service": {
-    "lastRunId": 28477527502,
-    "lastChecked": "2026-08-23T14:56:10.357Z",
-    "wasStaleNotified": true,
+    "lastRunId": 36784161500,
+    "lastChecked": "2026-10-01T18:45:53.735Z",
+    "wasStaleNotified": false,
     "lastFailedRunId": 28476568023,
     "lastFailedAt": "2026-06-30T21:20:08Z"
   },
