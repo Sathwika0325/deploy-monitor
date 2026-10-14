@@ -42,8 +42,8 @@
     "lastFailedAt": "2026-04-02T20:54:43Z"
   },
   "sls-event-handler": {
-    "lastRunId": 38455692606,
-    "lastChecked": "2026-10-13T19:48:43.738Z",
+    "lastRunId": 38461618493,
+    "lastChecked": "2026-10-14T17:53:54.206Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 18881184473,
     "lastFailedAt": "2025-10-28T16:05:09Z"
@@ -112,11 +112,11 @@
     "wasStaleNotified": true
   },
   "sls-ledger-automation": {
-    "lastRunId": 26975443324,
-    "lastChecked": "2026-08-23T14:56:18.358Z",
-    "wasStaleNotified": true,
-    "lastFailedRunId": 37777479343,
-    "lastFailedAt": "2026-10-08T12:33:05Z"
+    "lastRunId": 38603094142,
+    "lastChecked": "2026-10-14T17:53:59.315Z",
+    "wasStaleNotified": false,
+    "lastFailedRunId": 38578235219,
+    "lastFailedAt": "2026-10-14T14:12:35Z"
   },
   "sls-order-shipments-api": {
     "lastRunId": 21214168382,
