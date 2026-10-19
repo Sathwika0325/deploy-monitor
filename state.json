@@ -17,9 +17,9 @@
   "sls-product-feed": {},
   "gutenberg-custom-element": {},
   "sls-loyalty-system": {
-    "lastRunId": 28976866290,
-    "lastChecked": "2026-08-23T14:56:05.750Z",
-    "wasStaleNotified": true,
+    "lastRunId": 39275961499,
+    "lastChecked": "2026-10-19T19:11:03.398Z",
+    "wasStaleNotified": false,
     "lastFailedRunId": 24530550939,
     "lastFailedAt": "2026-04-16T19:49:34Z"
   },
