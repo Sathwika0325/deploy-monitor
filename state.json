@@ -126,7 +126,11 @@
     "lastFailedAt": "2025-11-19T13:00:41Z"
   },
   "sls-ledger-api": {
-    "wasStaleNotified": true
+    "wasStaleNotified": false,
+    "lastRunId": 39346920621,
+    "lastChecked": "2026-10-20T17:52:01.338Z",
+    "lastFailedRunId": 39328921143,
+    "lastFailedAt": "2026-10-19T21:37:58Z"
   },
   "sls-order-pricing-api": {
     "lastFailedRunId": 23872350856,
