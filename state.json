@@ -35,15 +35,15 @@
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
-    "lastRunId": 33192177140,
-    "lastChecked": "2026-08-28T22:58:19.640Z",
-    "wasStaleNotified": true,
+    "lastRunId": 40534078866,
+    "lastChecked": "2026-10-27T18:37:16.311Z",
+    "wasStaleNotified": false,
     "lastFailedRunId": 23921514118,
     "lastFailedAt": "2026-04-02T20:54:43Z"
   },
   "sls-event-handler": {
-    "lastRunId": 38461618493,
-    "lastChecked": "2026-10-14T17:53:54.206Z",
+    "lastRunId": 40544418323,
+    "lastChecked": "2026-10-27T18:37:17.336Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 18881184473,
     "lastFailedAt": "2025-10-28T16:05:09Z"
@@ -112,8 +112,8 @@
     "wasStaleNotified": true
   },
   "sls-ledger-automation": {
-    "lastRunId": 38909492950,
-    "lastChecked": "2026-10-16T17:16:06.997Z",
+    "lastRunId": 40403496861,
+    "lastChecked": "2026-10-27T18:37:24.055Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 38578235219,
     "lastFailedAt": "2026-10-14T14:12:35Z"
@@ -127,10 +127,10 @@
   },
   "sls-ledger-api": {
     "wasStaleNotified": false,
-    "lastRunId": 39346920621,
-    "lastChecked": "2026-10-20T17:52:01.338Z",
-    "lastFailedRunId": 39328921143,
-    "lastFailedAt": "2026-10-19T21:37:58Z"
+    "lastRunId": 40404086725,
+    "lastChecked": "2026-10-27T18:37:26.146Z",
+    "lastFailedRunId": 40404113785,
+    "lastFailedAt": "2026-10-26T21:24:50Z"
   },
   "sls-order-pricing-api": {
     "lastFailedRunId": 23872350856,
