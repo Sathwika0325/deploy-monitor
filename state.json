@@ -27,16 +27,16 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 41100942350,
-    "lastChecked": "2026-10-30T18:30:33.014Z",
+    "lastRunId": 41214086650,
+    "lastChecked": "2026-10-31T17:34:52.862Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 39606965674,
     "lastFailedAt": "2026-10-21T13:19:54Z"
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
-    "lastRunId": 41103258736,
-    "lastChecked": "2026-10-30T18:30:34.223Z",
+    "lastRunId": 41213802456,
+    "lastChecked": "2026-10-31T17:34:53.471Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 23921514118,
     "lastFailedAt": "2026-04-02T20:54:43Z"
