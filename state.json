@@ -53,7 +53,7 @@
   "sls-site-service": {
     "lastRunId": 36784161500,
     "lastChecked": "2026-10-01T18:45:53.735Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 28476568023,
     "lastFailedAt": "2026-06-30T21:20:08Z"
   },
