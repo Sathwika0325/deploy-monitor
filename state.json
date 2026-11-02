@@ -27,16 +27,16 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 41214086650,
-    "lastChecked": "2026-10-31T17:34:52.862Z",
+    "lastRunId": 41485400322,
+    "lastChecked": "2026-11-02T22:15:09.538Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 39606965674,
     "lastFailedAt": "2026-10-21T13:19:54Z"
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
-    "lastRunId": 41213802456,
-    "lastChecked": "2026-10-31T17:34:53.471Z",
+    "lastRunId": 41484708875,
+    "lastChecked": "2026-11-02T22:15:10.526Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 23921514118,
     "lastFailedAt": "2026-04-02T20:54:43Z"
@@ -61,9 +61,9 @@
   "jitbit-retry-relay": {},
   "sls-product-discovery": {},
   "bit-os": {
-    "lastRunId": 33185517607,
-    "lastChecked": "2026-08-28T22:58:22.137Z",
-    "wasStaleNotified": true
+    "lastRunId": 41492927694,
+    "lastChecked": "2026-11-02T22:15:13.409Z",
+    "wasStaleNotified": false
   },
   "sls-hubspot-integration": {},
   "sls-download-tracker": {},
@@ -89,9 +89,11 @@
   "sls-shopify-integration": {},
   "collaterate-ip-blocking": {},
   "ledger-template-ui": {
-    "lastFailedRunId": 32422791138,
-    "lastFailedAt": "2026-08-20T22:08:12Z",
-    "wasStaleNotified": true
+    "lastFailedRunId": 41492444635,
+    "lastFailedAt": "2026-11-02T17:36:04Z",
+    "wasStaleNotified": false,
+    "lastRunId": 41498452295,
+    "lastChecked": "2026-11-02T22:15:14.916Z"
   },
   "sls-order-pricing-ui": {
     "lastFailedRunId": 32421506449,
@@ -127,8 +129,8 @@
   },
   "sls-ledger-api": {
     "wasStaleNotified": false,
-    "lastRunId": 40404086725,
-    "lastChecked": "2026-10-27T18:37:26.146Z",
+    "lastRunId": 41502114600,
+    "lastChecked": "2026-11-02T22:15:20.341Z",
     "lastFailedRunId": 40404113785,
     "lastFailedAt": "2026-10-26T21:24:50Z"
   },
