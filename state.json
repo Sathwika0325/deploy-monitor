@@ -5,7 +5,9 @@
   },
   "sls-api-router": {},
   "sls-supplier-service": {
-    "wasStaleNotified": true
+    "wasStaleNotified": false,
+    "lastRunId": 41681991918,
+    "lastChecked": "2026-11-03T20:00:22.765Z"
   },
   "sls-file-manager": {
     "wasStaleNotified": true
