@@ -91,11 +91,11 @@
   "sls-shopify-integration": {},
   "collaterate-ip-blocking": {},
   "ledger-template-ui": {
-    "lastFailedRunId": 41492444635,
-    "lastFailedAt": "2026-11-02T17:36:04Z",
+    "lastFailedRunId": 42910678289,
+    "lastFailedAt": "2026-11-10T22:03:08Z",
     "wasStaleNotified": false,
-    "lastRunId": 42853128056,
-    "lastChecked": "2026-11-10T20:23:03.221Z"
+    "lastRunId": 42910917752,
+    "lastChecked": "2026-11-11T20:05:42.364Z"
   },
   "sls-order-pricing-ui": {
     "lastFailedRunId": 32421506449,
@@ -142,9 +142,9 @@
     "wasStaleNotified": true
   },
   "order-intake": {
-    "lastRunId": 32290214047,
-    "lastChecked": "2026-08-23T15:16:47.840Z",
-    "wasStaleNotified": true,
+    "lastRunId": 43050230226,
+    "lastChecked": "2026-11-11T20:05:48.539Z",
+    "wasStaleNotified": false,
     "lastFailedRunId": 32176017993,
     "lastFailedAt": "2026-08-18T19:21:34Z"
   }
