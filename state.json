@@ -29,8 +29,8 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 42664960049,
-    "lastChecked": "2026-11-09T22:55:47.836Z",
+    "lastRunId": 43484499148,
+    "lastChecked": "2026-11-13T20:25:02.503Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 42308914185,
     "lastFailedAt": "2026-11-06T23:01:27Z"
