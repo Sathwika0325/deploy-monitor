@@ -78,7 +78,8 @@ async function main() {
   const thresholdMs = STALE_DAYS * 24 * 60 * 60 * 1000;
   const staleRepos = [];
 
-  for (const repo of config.repos) {
+  // Only repos whose deploys run as a GitHub Actions workflow have a deploy date to go stale.
+  for (const repo of config.repos.filter((r) => (r.tracking || "workflow") === "workflow")) {
     const repoState = state[repo.name];
     if (!repoState || !repoState.lastChecked) {
       // Never checked — consider stale

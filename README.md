@@ -187,3 +187,15 @@ Edit the cron in `.github/workflows/deploy-monitor.yml`. Examples:
 - Every 6 hours: `0 */6 * * *`
 - Twice daily: `0 8,17 * * *` (8AM and 5PM UTC)
 - Every hour: `0 * * * *`
+
+## Tracking modes (`tracking` in repos.json)
+
+| Mode | Meaning | What is reported |
+|---|---|---|
+| `workflow` (default) | A GitHub Actions workflow deploys prod when the prod branch (`main`, or `prodBranch`) changes | A succeeded run = confirmed prod deploy, with PR and Jira key |
+| `pipeline` | Deployed by an AWS CodePipeline that waits for approval; GitHub cannot see the deploy | A new commit on the prod branch = "merged, prod deploy NOT confirmed", with PR and Jira key |
+| `none` | No deploy workflow or pipeline found | Listed on the dashboard as not tracked |
+
+How each sls- repo was classified is in `deploy-mapping.md`. Both deploy and merge messages post to
+`#deploy-dashboard-channel` (`SLACK_ALERT_CHANNEL`) and the check runs hourly. The dashboard also shows a
+recent-activity feed kept in `state.json` under `_recent`.

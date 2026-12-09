@@ -2,8 +2,8 @@ name: Deploy Monitor — Daily Check
 
 on:
   schedule:
-    # Runs daily at 13:00 UTC (8:00 AM Central Time)
-    - cron: "0 13 * * *"
+    # Runs hourly so support hears about a prod deploy within about an hour
+    - cron: "0 * * * *"
   workflow_dispatch: # Allow manual trigger for testing
 
 permissions:
@@ -25,7 +25,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_MONITOR_PAT }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_USER_ID: "U05PV4J1C3D"
           SLACK_ALERT_CHANNEL: "C0BS6F600BW"
         run: node check-deploys.js
 
@@ -35,7 +34,14 @@ jobs:
           SLACK_USER_ID: "U05PV4J1C3D"
           STALE_DAYS: "30"
           SUMMARY_DAY: "1"
-        run: node check-staleness.js
+        # The deploy check is hourly now; keep the weekly summary to one run a day
+        # (13:00 UTC = 8:00 AM Central) or it would DM every hour on summary day.
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%H)" = "13" ]; then
+            node check-staleness.js
+          else
+            echo "Skipping staleness summary outside the 13:00 UTC run."
+          fi
 
       - name: Commit updated state
         run: |

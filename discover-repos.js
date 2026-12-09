@@ -121,6 +121,7 @@ async function findDeployWorkflow(repoName) {
 async function findStaleEntries(currentRepos) {
   const stale = [];
   for (const repo of currentRepos) {
+    if ((repo.tracking || "workflow") !== "workflow") continue; // pipeline/none repos have no workflow file
     try {
       await githubGet(`https://api.github.com/repos/${ORG}/${repo.name}`);
       await githubGet(
