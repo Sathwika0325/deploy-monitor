@@ -7,7 +7,7 @@
  *
  * Required env vars:
  *   SLACK_BOT_TOKEN - Slack Bot token with chat:write scope
- *   SLACK_USER_ID - Your Slack user ID (default: U05PV4J1C3D)
+ *   SLACK_USER_ID - Your Slack user ID (default: U09G309NEQL)
  *
  * Configuration (top of file):
  *   STALE_DAYS - Number of days without a deploy to be considered stale (default: 30)
@@ -24,7 +24,7 @@ const STALE_DAYS = parseInt(process.env.STALE_DAYS || "30", 10);
 const SUMMARY_DAY = parseInt(process.env.SUMMARY_DAY || "1", 10); // 1 = Monday
 
 const SLACK_BOT_TOKEN = process.env.SLACK_BOT_TOKEN;
-const SLACK_USER_ID = process.env.SLACK_USER_ID || "U05PV4J1C3D";
+const SLACK_USER_ID = process.env.SLACK_USER_ID || "U09G309NEQL";
 
 const REPOS_FILE = path.join(__dirname, "repos.json");
 const STATE_FILE = path.join(__dirname, "state.json");

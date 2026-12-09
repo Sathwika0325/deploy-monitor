@@ -116,6 +116,15 @@ function formatChange(change) {
   return `PR: ${prText} | Jira: ${jiraText}`;
 }
 
+/**
+ * Several deploy workflows also run when a branch is deleted (to remove its stage). GitHub labels such a run
+ * with the default branch, so a feature branch deleted after a merge looked like a failed or successful prod
+ * deploy. Only runs that could have deployed count.
+ */
+function isDeployRun(run) {
+  return run.event !== "delete";
+}
+
 function formatTime(isoDate) {
   return new Date(isoDate).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
@@ -222,9 +231,9 @@ async function main() {
       const prodBranch = repo.prodBranch || "main";
       const successUrl =
         `https://api.github.com/repos/${owner}/${repo.name}/actions/workflows/${repo.workflow}/runs` +
-        `?status=success&branch=${encodeURIComponent(prodBranch)}&per_page=5&exclude_pull_requests=true`;
+        `?status=success&branch=${encodeURIComponent(prodBranch)}&per_page=10&exclude_pull_requests=true`;
       const successData = await githubGet(successUrl);
-      const successRuns = successData.workflow_runs || [];
+      const successRuns = (successData.workflow_runs || []).filter(isDeployRun);
 
       if (successRuns.length > 0) {
         const lastSeenId = state[repo.name].lastProdRunId;
@@ -265,9 +274,9 @@ async function main() {
       // ─── 2. Check for FAILED runs ───
       const failUrl =
         `https://api.github.com/repos/${owner}/${repo.name}/actions/workflows/${repo.workflow}/runs` +
-        `?status=failure&per_page=3&exclude_pull_requests=true`;
+        `?status=failure&per_page=10&exclude_pull_requests=true`;
       const failData = await githubGet(failUrl);
-      const failRuns = failData.workflow_runs || [];
+      const failRuns = (failData.workflow_runs || []).filter(isDeployRun);
 
       if (failRuns.length > 0) {
         const lastFailedId = state[repo.name].lastFailedRunId;

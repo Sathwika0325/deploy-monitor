@@ -32,7 +32,7 @@ Runs entirely on GitHub Actions (no AWS, no servers, no local machine required).
 │  │      └─ Update state.json                                          │  │
 │  │                                                                    │  │
 │  │ 3. NOTIFY:                                                         │  │
-│  │    ├─ New successes → Slack DM to you (U05PV4J1C3D)               │  │
+│  │    ├─ New successes → Slack DM to you (U09G309NEQL)               │  │
 │  │    ├─ New failures → #deploy-dashboard-channel (C0BS6F600BW)      │  │
 │  │    └─ Staleness crossings → #deploy-dashboard-channel             │  │
 │  │                                                                    │  │
@@ -159,7 +159,7 @@ deploy-monitor/
 ### Slack Configuration
 
 - **Bot name:** Deploy Monitor
-- **DM recipient:** U05PV4J1C3D (Sathwika)
+- **DM recipient:** U09G309NEQL (Sathwika)
 - **Alert channel:** C0BS6F600BW (#deploy-dashboard-channel)
 - **Required:** Bot must be invited to the channel (`/invite @Deploy Monitor`)
 

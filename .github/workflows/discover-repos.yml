@@ -25,5 +25,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_MONITOR_PAT }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_USER_ID: "U05PV4J1C3D"
+          SLACK_USER_ID: "U09G309NEQL"
         run: node discover-repos.js

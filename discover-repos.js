@@ -11,7 +11,7 @@
  * Required env vars:
  *   GITHUB_TOKEN    - PAT with Actions:Read, Contents:Read, Metadata:Read
  *   SLACK_BOT_TOKEN - Slack Bot token with chat:write scope
- *   SLACK_USER_ID   - Your Slack user ID (default: U05PV4J1C3D)
+ *   SLACK_USER_ID   - Your Slack user ID (default: U09G309NEQL)
  */
 
 const fs = require("fs");
@@ -19,7 +19,7 @@ const path = require("path");
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const SLACK_BOT_TOKEN = process.env.SLACK_BOT_TOKEN;
-const SLACK_USER_ID = process.env.SLACK_USER_ID || "U05PV4J1C3D";
+const SLACK_USER_ID = process.env.SLACK_USER_ID || "U09G309NEQL";
 const ORG = "collaterate";
 const REPOS_FILE = path.join(__dirname, "repos.json");
 

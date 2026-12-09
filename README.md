@@ -13,7 +13,7 @@ Sends a **private Slack DM** (only to you) when new deploys are detected.
 │  │ 2. Run check-deploys.js:                               │  │
 │  │    • For each of 55 repos: query GitHub Actions API    │  │
 │  │    • Compare latest successful run ID vs state.json    │  │
-│  │    • New runs → Slack DM to U05PV4J1C3D (you)         │  │
+│  │    • New runs → Slack DM to U09G309NEQL (you)         │  │
 │  │    • Update state.json                                 │  │
 │  │ 3. Commit & push state.json (auto-tracks progress)    │  │
 │  └────────────────────────────────────────────────────────┘  │
@@ -177,7 +177,7 @@ No. This uses only GitHub's API (workflow run status) and Slack's API (send DM).
 The script uses only Node.js built-in `fetch` (Node 18+) and `fs`. Zero external dependencies.
 
 **Q: Will this notify anyone else?**  
-No. It posts to `channel: "U05PV4J1C3D"` which opens a DM with only you. Nobody else can see it.
+No. It posts to `channel: "U09G309NEQL"` which opens a DM with only you. Nobody else can see it.
 
 **Q: What if a repo's workflow file is renamed?**  
 Update the `workflow` field in `repos.json`. The script will get a 404 for that repo and log an error (won't crash).
