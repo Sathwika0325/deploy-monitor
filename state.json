@@ -147,5 +147,18 @@
     "wasStaleNotified": false,
     "lastFailedRunId": 32176017993,
     "lastFailedAt": "2026-08-18T19:21:34Z"
-  }
+  },
+  "sls-pricing-engine": {},
+  "sls-pc-queue": {},
+  "sls-stockfulfillment-queue": {},
+  "sls-site-settings": {},
+  "sls-custom-quotes-ui": {},
+  "sls-admin-order-details": {},
+  "sls-follower-queue": {},
+  "sls-prepress-queue": {},
+  "sls-shipping-engine": {},
+  "sls-product-sets": {},
+  "sls-custom-quotes-service": {},
+  "sls-production-queue": {},
+  "_recent": []
 }
