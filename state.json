@@ -7,33 +7,109 @@
   "sls-supplier-service": {
     "wasStaleNotified": false,
     "lastRunId": 41681991918,
-    "lastChecked": "2026-11-03T20:00:22.765Z"
+    "lastChecked": "2026-11-03T20:00:22.765Z",
+    "lastMergedSha": "ed795252a6b74aa6bc9ace4e469cbb81d7d31a32",
+    "lastMerge": {
+      "at": "2026-11-03T18:30:34Z",
+      "actor": "dreicher-tbg",
+      "sha": "ed79525",
+      "commitUrl": "https://github.com/collaterate/sls-supplier-service/commit/ed795252a6b74aa6bc9ace4e469cbb81d7d31a32",
+      "prNumber": 11,
+      "prTitle": "Release: fixed stages deploy through CodePipeline (TTI-25340)",
+      "prUrl": "https://github.com/collaterate/sls-supplier-service/pull/11",
+      "jiraKey": "TTI-25340"
+    }
   },
   "sls-file-manager": {
     "wasStaleNotified": true
   },
-  "sls-ai-chatbot": {},
-  "sls-pdp-product-configuration": {},
+  "sls-ai-chatbot": {
+    "lastProdRunId": 42660642528,
+    "lastRunId": 42660642528,
+    "lastChecked": "2026-11-09T17:12:12Z",
+    "lastDeploy": {
+      "at": "2026-11-09T17:12:12Z",
+      "actor": "deut0022",
+      "sha": "82305a9",
+      "runUrl": "https://github.com/collaterate/sls-ai-chatbot/actions/runs/42660642528",
+      "prNumber": 134,
+      "prTitle": "Hotfix: use US Bedrock inference profiles (SCP denies global)",
+      "prUrl": "https://github.com/collaterate/sls-ai-chatbot/pull/134",
+      "jiraKey": null
+    },
+    "wasStaleNotified": true
+  },
+  "sls-pdp-product-configuration": {
+    "lastMergedSha": "30604e9000bb51813c395257d61ef37b6bab5347",
+    "lastMerge": {
+      "at": "2026-12-02T02:31:31Z",
+      "actor": "deut0022",
+      "sha": "30604e9",
+      "commitUrl": "https://github.com/collaterate/sls-pdp-product-configuration/commit/30604e9000bb51813c395257d61ef37b6bab5347",
+      "prNumber": 536,
+      "prTitle": "Release develop to prod 2026-12-02: InDesign plugin download logging",
+      "prUrl": "https://github.com/collaterate/sls-pdp-product-configuration/pull/536",
+      "jiraKey": null
+    }
+  },
   "sls-job-router": {},
   "po-dashboard": {},
-  "sls-product-feed": {},
+  "sls-product-feed": {
+    "lastProdRunId": 43541740307,
+    "lastRunId": 43541740307,
+    "lastChecked": "2026-11-14T01:40:02Z",
+    "lastDeploy": {
+      "at": "2026-11-14T01:40:02Z",
+      "actor": "carste",
+      "sha": "e7fa7b9",
+      "runUrl": "https://github.com/collaterate/sls-product-feed/actions/runs/43541740307",
+      "prNumber": 73,
+      "prTitle": "Release: develop to main (TTI-25646)",
+      "prUrl": "https://github.com/collaterate/sls-product-feed/pull/73",
+      "jiraKey": "TTI-25646"
+    },
+    "lastFailedRunId": 36725822277,
+    "lastFailedAt": "2026-09-30T14:00:47Z"
+  },
   "gutenberg-custom-element": {},
   "sls-loyalty-system": {
-    "lastRunId": 44812509829,
-    "lastChecked": "2026-11-20T20:58:36.791Z",
+    "lastRunId": 48134892271,
+    "lastChecked": "2026-12-08T18:55:26Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 24530550939,
-    "lastFailedAt": "2026-04-16T19:49:34Z"
+    "lastFailedAt": "2026-04-16T19:49:34Z",
+    "lastProdRunId": 48134892271,
+    "lastDeploy": {
+      "at": "2026-12-08T18:55:26Z",
+      "actor": "dreicher-tbg",
+      "sha": "25ff937",
+      "runUrl": "https://github.com/collaterate/sls-loyalty-system/actions/runs/48134892271",
+      "prNumber": 91,
+      "prTitle": "Release: transactional expiry netting (#90)",
+      "prUrl": "https://github.com/collaterate/sls-loyalty-system/pull/91",
+      "jiraKey": null
+    }
   },
   "smartpress-ai-app": {},
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 44389147926,
-    "lastChecked": "2026-11-18T21:14:57.332Z",
-    "wasStaleNotified": false,
-    "lastFailedRunId": 42308914185,
-    "lastFailedAt": "2026-11-06T23:01:27Z"
+    "lastRunId": 42664960049,
+    "lastChecked": "2026-11-09T17:32:12Z",
+    "wasStaleNotified": true,
+    "lastFailedRunId": 48388766165,
+    "lastFailedAt": "2026-12-09T19:41:32Z",
+    "lastProdRunId": 42664960049,
+    "lastDeploy": {
+      "at": "2026-11-09T17:32:12Z",
+      "actor": "deut0022",
+      "sha": "30e1b93",
+      "runUrl": "https://github.com/collaterate/sls-instant-proof-service/actions/runs/42664960049",
+      "prNumber": 271,
+      "prTitle": "Release to prod: #270 preview mismatch activity log",
+      "prUrl": "https://github.com/collaterate/sls-instant-proof-service/pull/271",
+      "jiraKey": null
+    }
   },
   "collaterate-ui-library": {},
   "instant-proof-ui": {
@@ -45,10 +121,21 @@
   },
   "sls-event-handler": {
     "lastRunId": 40809463475,
-    "lastChecked": "2026-10-29T18:54:18.074Z",
-    "wasStaleNotified": false,
+    "lastChecked": "2026-10-29T03:01:46Z",
+    "wasStaleNotified": true,
     "lastFailedRunId": 18881184473,
-    "lastFailedAt": "2025-10-28T16:05:09Z"
+    "lastFailedAt": "2025-10-28T16:05:09Z",
+    "lastProdRunId": 40809463475,
+    "lastDeploy": {
+      "at": "2026-10-29T03:01:46Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "6ca8db0",
+      "runUrl": "https://github.com/collaterate/sls-event-handler/actions/runs/40809463475",
+      "prNumber": 57,
+      "prTitle": "release/auto-follow-after-pc-assignment",
+      "prUrl": "https://github.com/collaterate/sls-event-handler/pull/57",
+      "jiraKey": null
+    }
   },
   "kohler-form-data-collector": {},
   "sls-smartpress-agent": {},
@@ -57,15 +144,37 @@
     "lastChecked": "2026-10-01T18:45:53.735Z",
     "wasStaleNotified": true,
     "lastFailedRunId": 28476568023,
-    "lastFailedAt": "2026-06-30T21:20:08Z"
+    "lastFailedAt": "2026-06-30T21:20:08Z",
+    "lastMergedSha": "239136e51f1a4bfb9a726444b7c22f26bbcdf88c",
+    "lastMerge": {
+      "at": "2026-10-13T20:17:22Z",
+      "actor": "dreicher-tbg",
+      "sha": "239136e",
+      "commitUrl": "https://github.com/collaterate/sls-site-service/commit/239136e51f1a4bfb9a726444b7c22f26bbcdf88c",
+      "prNumber": 66,
+      "prTitle": "Promote develop to main: account subnet groups (#65)",
+      "prUrl": "https://github.com/collaterate/sls-site-service/pull/66",
+      "jiraKey": null
+    }
   },
   "sls-job-visuals": {},
   "jitbit-retry-relay": {},
   "sls-product-discovery": {},
   "bit-os": {
-    "lastRunId": 41492927694,
-    "lastChecked": "2026-11-02T22:15:13.409Z",
-    "wasStaleNotified": false
+    "lastRunId": 45488866432,
+    "lastChecked": "2026-11-24T21:20:22Z",
+    "wasStaleNotified": false,
+    "lastProdRunId": 45488866432,
+    "lastDeploy": {
+      "at": "2026-11-24T21:20:22Z",
+      "actor": "ereneri-tbg",
+      "sha": "6b8089f",
+      "runUrl": "https://github.com/collaterate/bit-os/actions/runs/45488866432",
+      "prNumber": 23,
+      "prTitle": "feat(frontend): rich-text project notes with @mentions and #link tags",
+      "prUrl": "https://github.com/collaterate/bit-os/pull/23",
+      "jiraKey": null
+    }
   },
   "sls-hubspot-integration": {},
   "sls-download-tracker": {},
@@ -118,7 +227,7 @@
   "sls-ledger-automation": {
     "lastRunId": 40403496861,
     "lastChecked": "2026-10-27T18:37:24.055Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 38578235219,
     "lastFailedAt": "2026-10-14T14:12:35Z"
   },
@@ -148,17 +257,161 @@
     "lastFailedRunId": 32176017993,
     "lastFailedAt": "2026-08-18T19:21:34Z"
   },
-  "sls-pricing-engine": {},
-  "sls-pc-queue": {},
-  "sls-stockfulfillment-queue": {},
-  "sls-site-settings": {},
-  "sls-custom-quotes-ui": {},
-  "sls-admin-order-details": {},
-  "sls-follower-queue": {},
-  "sls-prepress-queue": {},
-  "sls-shipping-engine": {},
-  "sls-product-sets": {},
-  "sls-custom-quotes-service": {},
-  "sls-production-queue": {},
+  "sls-pricing-engine": {
+    "lastMergedSha": "86b56d65791df1696653ba98a060ddd8feb7a1fc",
+    "lastMerge": {
+      "at": "2026-11-19T21:37:54Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "86b56d6",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/86b56d65791df1696653ba98a060ddd8feb7a1fc",
+      "prNumber": 332,
+      "prTitle": "Release develop to main (2026-11-19)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/332",
+      "jiraKey": null
+    }
+  },
+  "sls-pc-queue": {
+    "lastMergedSha": "61dcdf0ff6fd8a370aa9f4dba35cd6a85758f900",
+    "lastMerge": {
+      "at": "2026-11-19T18:26:07Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "61dcdf0",
+      "commitUrl": "https://github.com/collaterate/sls-pc-queue/commit/61dcdf0ff6fd8a370aa9f4dba35cd6a85758f900",
+      "prNumber": 302,
+      "prTitle": "release/query-tuning",
+      "prUrl": "https://github.com/collaterate/sls-pc-queue/pull/302",
+      "jiraKey": null
+    }
+  },
+  "sls-stockfulfillment-queue": {
+    "lastMergedSha": "c68b09d7973659e70fc47e08df3ac0ece8332b80",
+    "lastMerge": {
+      "at": "2026-11-10T21:50:45Z",
+      "actor": "dreicher-tbg",
+      "sha": "c68b09d",
+      "commitUrl": "https://github.com/collaterate/sls-stockfulfillment-queue/commit/c68b09d7973659e70fc47e08df3ac0ece8332b80",
+      "prNumber": 156,
+      "prTitle": "Release: develop → main (ephemeral WebSocket stage fix, #155)",
+      "prUrl": "https://github.com/collaterate/sls-stockfulfillment-queue/pull/156",
+      "jiraKey": null
+    }
+  },
+  "sls-site-settings": {
+    "lastMergedSha": "f9ece8e26838a8cc6bbe3079daab85fe10095b39",
+    "lastMerge": {
+      "at": "2026-12-01T18:44:10Z",
+      "actor": "matthew-glassman",
+      "sha": "f9ece8e",
+      "commitUrl": "https://github.com/collaterate/sls-site-settings/commit/f9ece8e26838a8cc6bbe3079daab85fe10095b39",
+      "prNumber": 142,
+      "prTitle": "Release v1.0.2: Order Approvals pencil hotfix (TTI-26096)",
+      "prUrl": "https://github.com/collaterate/sls-site-settings/pull/142",
+      "jiraKey": "TTI-26096"
+    }
+  },
+  "sls-custom-quotes-ui": {
+    "lastMergedSha": "5fbef17f6da9172c50117ffa7464ec64ef3244c7",
+    "lastMerge": {
+      "at": "2023-07-18T20:55:40Z",
+      "actor": "zachmabieTBG",
+      "sha": "5fbef17",
+      "commitUrl": "https://github.com/collaterate/sls-custom-quotes-ui/commit/5fbef17f6da9172c50117ffa7464ec64ef3244c7",
+      "prNumber": null,
+      "prTitle": "Column sort",
+      "prUrl": null,
+      "jiraKey": null
+    }
+  },
+  "sls-admin-order-details": {
+    "lastMergedSha": "333a59eed822fd2aa9f5dcea4bdd5380d41df4cf",
+    "lastMerge": {
+      "at": "2026-05-27T15:26:23Z",
+      "actor": "jheerTBG",
+      "sha": "333a59e",
+      "commitUrl": "https://github.com/collaterate/sls-admin-order-details/commit/333a59eed822fd2aa9f5dcea4bdd5380d41df4cf",
+      "prNumber": 28,
+      "prTitle": "Agents/orchestration",
+      "prUrl": "https://github.com/collaterate/sls-admin-order-details/pull/28",
+      "jiraKey": null
+    }
+  },
+  "sls-follower-queue": {
+    "lastMergedSha": "013cdc7b0811f30fd059065188590a83a6c01314",
+    "lastMerge": {
+      "at": "2026-11-13T21:00:39Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "013cdc7",
+      "commitUrl": "https://github.com/collaterate/sls-follower-queue/commit/013cdc7b0811f30fd059065188590a83a6c01314",
+      "prNumber": 159,
+      "prTitle": "release/cve-deps-bumps",
+      "prUrl": "https://github.com/collaterate/sls-follower-queue/pull/159",
+      "jiraKey": null
+    }
+  },
+  "sls-prepress-queue": {
+    "lastMergedSha": "f4945b4862f19a0e6690e56e284d43097d0f0f94",
+    "lastMerge": {
+      "at": "2026-11-19T18:20:10Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "f4945b4",
+      "commitUrl": "https://github.com/collaterate/sls-prepress-queue/commit/f4945b4862f19a0e6690e56e284d43097d0f0f94",
+      "prNumber": 597,
+      "prTitle": "release: dependency cooldown, ESLint baseline, TBG infra standards",
+      "prUrl": "https://github.com/collaterate/sls-prepress-queue/pull/597",
+      "jiraKey": null
+    }
+  },
+  "sls-shipping-engine": {
+    "lastMergedSha": "c3e07e88536f1ed8fc4c32afd578a579e07f635b",
+    "lastMerge": {
+      "at": "2026-12-02T19:30:33Z",
+      "actor": "SuryaSatyaNikhilGadhavajula",
+      "sha": "c3e07e8",
+      "commitUrl": "https://github.com/collaterate/sls-shipping-engine/commit/c3e07e88536f1ed8fc4c32afd578a579e07f635b",
+      "prNumber": 20,
+      "prTitle": "Promote the warehouse box shadow trial to production (TTI-26149)",
+      "prUrl": "https://github.com/collaterate/sls-shipping-engine/pull/20",
+      "jiraKey": "TTI-26149"
+    }
+  },
+  "sls-product-sets": {
+    "lastMergedSha": "fd37dcb7a97b4b34e0a2adbea0643a3febd0167a",
+    "lastMerge": {
+      "at": "2026-09-03T17:00:11Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "fd37dcb",
+      "commitUrl": "https://github.com/collaterate/sls-product-sets/commit/fd37dcb7a97b4b34e0a2adbea0643a3febd0167a",
+      "prNumber": 74,
+      "prTitle": "Develop",
+      "prUrl": "https://github.com/collaterate/sls-product-sets/pull/74",
+      "jiraKey": null
+    }
+  },
+  "sls-custom-quotes-service": {
+    "lastMergedSha": "3830fc62cbd1fee63eed846f84cefbd93f9cff31",
+    "lastMerge": {
+      "at": "2026-12-07T23:27:57Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "3830fc6",
+      "commitUrl": "https://github.com/collaterate/sls-custom-quotes-service/commit/3830fc62cbd1fee63eed846f84cefbd93f9cff31",
+      "prNumber": 201,
+      "prTitle": "release/search-by-email-and-order-error-fix",
+      "prUrl": "https://github.com/collaterate/sls-custom-quotes-service/pull/201",
+      "jiraKey": null
+    }
+  },
+  "sls-production-queue": {
+    "lastMergedSha": "ea6bf44a3552909890cd68e7e476f2189da45ae3",
+    "lastMerge": {
+      "at": "2026-11-25T23:00:08Z",
+      "actor": "dreicher-tbg",
+      "sha": "ea6bf44",
+      "commitUrl": "https://github.com/collaterate/sls-production-queue/commit/ea6bf44a3552909890cd68e7e476f2189da45ae3",
+      "prNumber": 115,
+      "prTitle": "Hotfix: stop the proxy logging passwords, tokens and cookies",
+      "prUrl": "https://github.com/collaterate/sls-production-queue/pull/115",
+      "jiraKey": null
+    }
+  },
   "_recent": []
 }
