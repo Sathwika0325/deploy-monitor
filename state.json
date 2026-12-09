@@ -94,21 +94,21 @@
   "smartpress-brochure-page-custom-element": {},
   "sls-db-proxy-test": {},
   "sls-instant-proof-service": {
-    "lastRunId": 42664960049,
-    "lastChecked": "2026-11-09T17:32:12Z",
-    "wasStaleNotified": true,
+    "lastRunId": 48397843611,
+    "lastChecked": "2026-12-09T20:34:55Z",
+    "wasStaleNotified": false,
     "lastFailedRunId": 48388766165,
     "lastFailedAt": "2026-12-09T19:41:32Z",
-    "lastProdRunId": 42664960049,
+    "lastProdRunId": 48397843611,
     "lastDeploy": {
-      "at": "2026-11-09T17:32:12Z",
+      "at": "2026-12-09T20:34:55Z",
       "actor": "deut0022",
-      "sha": "30e1b93",
-      "runUrl": "https://github.com/collaterate/sls-instant-proof-service/actions/runs/42664960049",
-      "prNumber": 271,
-      "prTitle": "Release to prod: #270 preview mismatch activity log",
-      "prUrl": "https://github.com/collaterate/sls-instant-proof-service/pull/271",
-      "jiraKey": null
+      "sha": "1c0287c",
+      "runUrl": "https://github.com/collaterate/sls-instant-proof-service/actions/runs/48397843611",
+      "prNumber": 285,
+      "prTitle": "Release develop to prod: TTI-26231 reorder fix, artwork thumbnails, ink rules",
+      "prUrl": "https://github.com/collaterate/sls-instant-proof-service/pull/285",
+      "jiraKey": "TTI-26231"
     }
   },
   "collaterate-ui-library": {},
@@ -413,5 +413,18 @@
       "jiraKey": null
     }
   },
-  "_recent": []
+  "_recent": [
+    {
+      "kind": "deployed",
+      "repo": "sls-instant-proof-service",
+      "at": "2026-12-09T20:34:55Z",
+      "actor": "deut0022",
+      "sha": "1c0287c",
+      "runUrl": "https://github.com/collaterate/sls-instant-proof-service/actions/runs/48397843611",
+      "prNumber": 285,
+      "prTitle": "Release develop to prod: TTI-26231 reorder fix, artwork thumbnails, ink rules",
+      "prUrl": "https://github.com/collaterate/sls-instant-proof-service/pull/285",
+      "jiraKey": "TTI-26231"
+    }
+  ]
 }
