@@ -239,7 +239,7 @@
     "lastFailedAt": "2025-11-19T13:00:41Z"
   },
   "sls-ledger-api": {
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastRunId": 42893724106,
     "lastChecked": "2026-11-10T20:23:07.793Z",
     "lastFailedRunId": 40404113785,
@@ -258,16 +258,17 @@
     "lastFailedAt": "2026-08-18T19:21:34Z"
   },
   "sls-pricing-engine": {
-    "lastMergedSha": "86b56d65791df1696653ba98a060ddd8feb7a1fc",
+    "lastMergedSha": "591531cad1bd70a8b7d96fc92a0f8924fe27e352",
     "lastMerge": {
-      "at": "2026-11-19T21:37:54Z",
+      "at": "2026-12-10T21:50:35Z",
       "actor": "cameronbjork-tbg",
-      "sha": "86b56d6",
-      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/86b56d65791df1696653ba98a060ddd8feb7a1fc",
-      "prNumber": 332,
-      "prTitle": "Release develop to main (2026-11-19)",
-      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/332",
-      "jiraKey": null
+      "sha": "288f9d1",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/288f9d11ef53ff5edac7b1c4a4714e659d1329fa",
+      "prNumber": 399,
+      "prTitle": "Hotfix: grant Lake Formation access to the pricing quote tables",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/399",
+      "jiraKeys": [],
+      "tickets": []
     }
   },
   "sls-pc-queue": {
@@ -425,6 +426,57 @@
       "prTitle": "Release develop to prod: TTI-26231 reorder fix, artwork thumbnails, ink rules",
       "prUrl": "https://github.com/collaterate/sls-instant-proof-service/pull/285",
       "jiraKey": "TTI-26231"
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-10T17:56:43Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "591531c",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/591531cad1bd70a8b7d96fc92a0f8924fe27e352",
+      "prNumber": 394,
+      "prTitle": "TT-450 Carry a Soft Refresh into every version of a spec",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/394",
+      "jiraKeys": [
+        "TT-450",
+        "TT-449"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-10T21:13:51Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "3fa24ad",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/3fa24adcadc7317cfe6d5205efc7e8339654d875",
+      "prNumber": 397,
+      "prTitle": "Release develop to main (2026-12-10)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/397",
+      "jiraKeys": [
+        "TT-449",
+        "TT-450",
+        "TT-444",
+        "TT-443",
+        "TT-440",
+        "TT-435",
+        "TT-437",
+        "TT-445"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-10T21:47:36Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "afb8899",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/afb88993b93ef8cd84995a094b86cb8aa46e29b0",
+      "prNumber": 399,
+      "prTitle": "Hotfix: grant Lake Formation access to the pricing quote tables",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/399",
+      "jiraKeys": [],
+      "tickets": []
     }
   ]
 }
