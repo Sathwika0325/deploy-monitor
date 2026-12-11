@@ -258,7 +258,7 @@
     "lastFailedAt": "2026-08-18T19:21:34Z"
   },
   "sls-pricing-engine": {
-    "lastMergedSha": "591531cad1bd70a8b7d96fc92a0f8924fe27e352",
+    "lastMergedSha": "288f9d11ef53ff5edac7b1c4a4714e659d1329fa",
     "lastMerge": {
       "at": "2026-12-10T21:50:35Z",
       "actor": "cameronbjork-tbg",
@@ -446,6 +446,22 @@
     {
       "kind": "merged",
       "repo": "sls-pricing-engine",
+      "at": "2026-12-10T18:47:11Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "92ff19b",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/92ff19bb453f09ed1987d82e332c50a701ab5cd2",
+      "prNumber": 394,
+      "prTitle": "TT-450 Carry a Soft Refresh into every version of a spec",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/394",
+      "jiraKeys": [
+        "TT-450",
+        "TT-449"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
       "at": "2026-12-10T21:13:51Z",
       "actor": "cameronbjork-tbg",
       "sha": "3fa24ad",
@@ -463,6 +479,41 @@
         "TT-437",
         "TT-445"
       ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-10T21:13:51Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "3fa24ad",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/3fa24adcadc7317cfe6d5205efc7e8339654d875",
+      "prNumber": 397,
+      "prTitle": "Release develop to main (2026-12-10)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/397",
+      "jiraKeys": [
+        "TT-449",
+        "TT-450",
+        "TT-444",
+        "TT-443",
+        "TT-440",
+        "TT-435",
+        "TT-437",
+        "TT-445"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-10T21:47:36Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "afb8899",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/afb88993b93ef8cd84995a094b86cb8aa46e29b0",
+      "prNumber": 399,
+      "prTitle": "Hotfix: grant Lake Formation access to the pricing quote tables",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/399",
+      "jiraKeys": [],
       "tickets": []
     },
     {
