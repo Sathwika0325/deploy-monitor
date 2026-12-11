@@ -1,48 +1,197 @@
 {
   "owner": "collaterate",
+  "jiraProjects": [
+    "TTI",
+    "TEM",
+    "TT",
+    "COLLATERATE"
+  ],
   "repos": [
-    { "name": "sls-admin-by-request", "workflow": "aws-deploy.yml" },
-    { "name": "sls-file-manager", "workflow": "aws-deploy.yml" },
-    { "name": "sls-loyalty-system", "workflow": "aws-deploy.yml" },
-    { "name": "sls-instant-proof-service", "workflow": "aws-deploy.yml" },
-    { "name": "sls-ai-chatbot", "workflow": "aws-deploy.yml" },
-    { "name": "sls-product-feed", "workflow": "aws-deploy.yml" },
-    { "name": "instant-proof-ui", "workflow": "aws.yml" },
-    { "name": "sls-event-handler", "workflow": "aws-deploy.yml" },
-    { "name": "bit-os", "workflow": "aws-deploy.yml" },
-    { "name": "ledger-batch-page-custom-element", "workflow": "CI.yml" },
-    { "name": "ledger-template-ui", "workflow": "CI.yml" },
-    { "name": "sls-order-pricing-ui", "workflow": "CI.yml" },
-    { "name": "order-detail-shipping-ui", "workflow": "CI.yml" },
-    { "name": "sls-api-token-validator", "workflow": "deploy.yml" },
-    { "name": "sls-ledger-automation", "workflow": "deploy.yml" },
-    { "name": "sls-order-shipments-api", "workflow": "deploy.yml" },
-    { "name": "sls-ledger-api", "workflow": "deploy.yml" },
-    { "name": "sls-order-pricing-api", "workflow": "deploy.yml" },
-    { "name": "order-intake", "workflow": "deploy.yml" },
-
-    { "name": "sls-pricing-engine", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-PricingEngine-ProdPipeline" },
-    { "name": "sls-pc-queue", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-PCQueue-Prod-Pipeline" },
-    { "name": "sls-stockfulfillment-queue", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-StockFulfillmentQueue-Prod-Pipeline" },
-    { "name": "sls-site-settings", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-SiteSettings-Prod-Pipeline" },
-    { "name": "sls-pdp-product-configuration", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-ProductConfiguration-Prod-Pipeline" },
-    { "name": "sls-site-service", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-SiteService-Prod-Pipeline" },
-    { "name": "sls-custom-quotes-ui", "tracking": "pipeline", "pipeline": "Prod-Prv-UE1-CustomQuotesUi-Pipeline" },
-    { "name": "sls-admin-order-details", "tracking": "pipeline", "pipeline": "CiCd-Prv-UE1-AOD-Prod-pipeline" },
-    { "name": "sls-supplier-service", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-follower-queue", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-prepress-queue", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-shipping-engine", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-product-sets", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-custom-quotes-service", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-    { "name": "sls-production-queue", "tracking": "pipeline", "note": "likely CodePipeline, not verified" },
-
-    { "name": "sls-order-items-api", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-order-items-ui", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-order-header-ui", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-order-notes-ui", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-order-activity-log-ui", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-order-summary", "tracking": "none", "note": "no deploy file found" },
-    { "name": "sls-instant-proof", "tracking": "none", "note": "no deploy file found" }
+    {
+      "name": "sls-admin-by-request",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "sls-file-manager",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "sls-loyalty-system",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "sls-instant-proof-service",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "sls-ai-chatbot",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "sls-product-feed",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "instant-proof-ui",
+      "workflow": "aws.yml"
+    },
+    {
+      "name": "sls-event-handler",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "bit-os",
+      "workflow": "aws-deploy.yml"
+    },
+    {
+      "name": "ledger-batch-page-custom-element",
+      "workflow": "CI.yml"
+    },
+    {
+      "name": "ledger-template-ui",
+      "workflow": "CI.yml"
+    },
+    {
+      "name": "sls-order-pricing-ui",
+      "workflow": "CI.yml"
+    },
+    {
+      "name": "order-detail-shipping-ui",
+      "workflow": "CI.yml"
+    },
+    {
+      "name": "sls-api-token-validator",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "sls-ledger-automation",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "sls-order-shipments-api",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "sls-ledger-api",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "sls-order-pricing-api",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "order-intake",
+      "workflow": "deploy.yml"
+    },
+    {
+      "name": "sls-pricing-engine",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-PricingEngine-ProdPipeline"
+    },
+    {
+      "name": "sls-pc-queue",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-PCQueue-Prod-Pipeline"
+    },
+    {
+      "name": "sls-stockfulfillment-queue",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-StockFulfillmentQueue-Prod-Pipeline"
+    },
+    {
+      "name": "sls-site-settings",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-SiteSettings-Prod-Pipeline"
+    },
+    {
+      "name": "sls-pdp-product-configuration",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-ProductConfiguration-Prod-Pipeline"
+    },
+    {
+      "name": "sls-site-service",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-SiteService-Prod-Pipeline"
+    },
+    {
+      "name": "sls-custom-quotes-ui",
+      "tracking": "pipeline",
+      "pipeline": "Prod-Prv-UE1-CustomQuotesUi-Pipeline"
+    },
+    {
+      "name": "sls-admin-order-details",
+      "tracking": "pipeline",
+      "pipeline": "CiCd-Prv-UE1-AOD-Prod-pipeline"
+    },
+    {
+      "name": "sls-supplier-service",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-follower-queue",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-prepress-queue",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-shipping-engine",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-product-sets",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-custom-quotes-service",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-production-queue",
+      "tracking": "pipeline",
+      "note": "likely CodePipeline, not verified"
+    },
+    {
+      "name": "sls-order-items-api",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-order-items-ui",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-order-header-ui",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-order-notes-ui",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-order-activity-log-ui",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-order-summary",
+      "tracking": "none",
+      "note": "no deploy file found"
+    },
+    {
+      "name": "sls-instant-proof",
+      "tracking": "none",
+      "note": "no deploy file found"
+    }
   ]
 }

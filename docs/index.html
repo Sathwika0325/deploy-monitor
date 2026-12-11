@@ -41,7 +41,8 @@
         .card-meta strong { color: #94a3b8; }
         .card-meta a, .feed a { color: #93c5fd; text-decoration: none; }
         .card-meta a:hover, .feed a:hover { text-decoration: underline; }
-        .feed { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 0.5rem 1.2rem; }
+        .feed { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 0.5rem 1.2rem; max-height: 70vh; overflow-y: auto; }
+        .feed-row .tix { color: #fbbf24; }
         .feed-row { display: flex; gap: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid #0f172a; font-size: 0.8rem; align-items: baseline; flex-wrap: wrap; }
         .feed-row:last-child { border-bottom: none; }
         .feed-time { color: #64748b; min-width: 9.5rem; }
@@ -97,12 +98,13 @@
         <div id="content" class="loading">Loading deployment data...</div>
     </div>
     <div class="footer">
-        <p>Checks hourly via GitHub Actions | <a href="https://github.com/Sathwika0325/deploy-monitor" style="color:#3b82f6;text-decoration:none;">View Source</a></p>
+        <p>Checks every 15 minutes via GitHub Actions | <a href="https://github.com/Sathwika0325/deploy-monitor" style="color:#3b82f6;text-decoration:none;">View Source</a></p>
     </div>
     <script>
         const REPOS_URL = 'https://raw.githubusercontent.com/Sathwika0325/deploy-monitor/master/repos.json';
         const STATE_URL = 'https://raw.githubusercontent.com/Sathwika0325/deploy-monitor/master/state.json';
         const JIRA_BASE_URL = 'https://collaterate.atlassian.net/browse/';
+        const HELPDESK_URL = 'https://helpdesk.thebernardgroup.com/a/tickets/';
         let allCards = [];
 
         function esc(text) {
@@ -113,15 +115,20 @@
             return Math.floor((new Date() - new Date(dateStr)) / (1000 * 60 * 60 * 24));
         }
         function fmt(dateStr) { return dateStr ? new Date(dateStr).toLocaleString() : ''; }
+        function keysOf(c) { return c.jiraKeys || (c.jiraKey ? [c.jiraKey] : []); }
+        function jiraHtml(c) {
+            const keys = keysOf(c);
+            return keys.length ? keys.map(k => `<a href="${JIRA_BASE_URL}${esc(k)}" target="_blank">${esc(k)}</a>`).join(', ') : 'no Jira key';
+        }
+        function ticketsHtml(c) {
+            return (c.tickets || []).map(t => `<a class="tix" href="${HELPDESK_URL}${esc(t)}" target="_blank">#${esc(t)}</a>`).join(', ');
+        }
         function changeHtml(change) {
             if (!change) return '';
             const pr = change.prNumber
                 ? `<a href="${esc(change.prUrl)}" target="_blank">#${esc(change.prNumber)} ${esc(change.prTitle)}</a>`
                 : (change.prTitle ? esc(change.prTitle) : 'no PR found');
-            const jira = change.jiraKey
-                ? `<a href="${JIRA_BASE_URL}${esc(change.jiraKey)}" target="_blank">${esc(change.jiraKey)}</a>`
-                : 'no Jira key';
-            return `<span><strong>PR:</strong> ${pr}</span><span><strong>Jira:</strong> ${jira}</span>`;
+            return `<span><strong>PR:</strong> ${pr}</span><span><strong>Jira:</strong> ${jiraHtml(change)}</span>${ticketsHtml(change) ? `<span><strong>Helpdesk:</strong> ${ticketsHtml(change)}</span>` : ''}`;
         }
         function getBadge(days, state) {
             if (state?.lastFailedAt && state?.lastChecked) {
@@ -167,9 +174,10 @@
             });
         }
         function feedHtml(recent) {
-            if (!recent.length) return '<div class="feed"><div class="feed-row">No deploys or merges recorded yet. New ones appear here after the next hourly check.</div></div>';
+            if (!recent.length) return '<div class="feed"><div class="feed-row">No deploys or merges recorded yet. New ones appear here after the next check.</div></div>';
             return '<div class="feed">' + recent.map(e => {
-                const jira = e.jiraKey ? ` · <a href="${JIRA_BASE_URL}${esc(e.jiraKey)}" target="_blank">${esc(e.jiraKey)}</a>` : '';
+                const tix = ticketsHtml(e);
+                const jira = (keysOf(e).length ? ` · ${jiraHtml(e)}` : '') + (tix ? ` · helpdesk ${tix}` : '');
                 const pr = e.prNumber ? `<a href="${esc(e.prUrl)}" target="_blank">#${esc(e.prNumber)} ${esc(e.prTitle)}</a>` : esc(e.prTitle || 'no PR found');
                 return `<div class="feed-row"><span class="feed-time">${esc(fmt(e.at))}</span><span class="feed-kind kind-${esc(e.kind)}">${e.kind === 'deployed' ? 'DEPLOYED' : 'MERGED, unconfirmed'}</span><strong>${esc(e.repo)}</strong><span>${pr}${jira}</span></div>`;
             }).join('') + '</div>';
@@ -232,9 +240,9 @@
                 const latest = cards.map(c => c.lastChecked).filter(Boolean).sort().pop();
                 document.getElementById('last-updated').textContent = latest ? `Latest prod deploy seen: ${fmt(latest)}` : 'Pending first run';
 
-                const recent = (stateData._recent || []).slice().reverse().slice(0, 15);
+                const recent = (stateData._recent || []).slice().reverse();
                 document.getElementById('content').innerHTML =
-                    `<div class="section-title">Recent activity (${recent.length})</div><div class="section-note">Newest first. DEPLOYED means a prod deploy workflow succeeded. MERGED means code reached the prod branch of a repo deployed by an AWS pipeline, which still needs approval.</div>` + feedHtml(recent) +
+                    `<div class="section-title">Prod deployment log (${recent.length})</div><div class="section-note">Scroll for older. Newest first. DEPLOYED means a prod deploy workflow succeeded. MERGED means code reached the prod branch of a repo deployed by an AWS pipeline, which still needs approval.</div>` + feedHtml(recent) +
                     section('Deploys from main', 'A merge to the prod branch runs a GitHub Actions deploy. A succeeded run is a confirmed prod deploy.', workflowCards, workflowCard) +
                     section('Deployed by AWS pipeline', 'The prod pipeline waits for approval, so GitHub only shows the merge. Deploy is NOT confirmed.', pipelineCards, pipelineCard) +
                     section('Not tracked', 'No deploy workflow or pipeline was found, so nothing can be reported for these.', noneCards, noneCard);

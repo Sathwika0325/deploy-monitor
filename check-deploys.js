@@ -2,36 +2,46 @@
 /**
  * deploy-monitor/check-deploys.js
  *
- * Checks each monitored repo for:
- *   1. New SUCCESSFUL deploy workflow runs on the PROD branch → Slack CHANNEL (🚀)
- *   2. New FAILED deploy workflow runs → Slack CHANNEL alert (🔴)
- *   3. Staleness threshold crossings → Slack CHANNEL alert (⚠️)
+ * Tells the support team when a fix reaches prod. For each monitored repo it checks:
+ *   1. "workflow" repos: a new SUCCESSFUL deploy run on the prod branch  -> Slack post (🚀)
+ *   2. "pipeline" repos: a new commit on the prod branch, deployed later by an AWS pipeline that waits for
+ *      approval                                                          -> Slack post (⏳, deploy not confirmed)
  *
- * Every deploy message carries the PR and the Jira key behind the commit, so
- * support can tell what changed without opening GitHub.
+ * Each post says what went to prod: the PR, a short description, every Jira key found, the Jira summary and
+ * status, and the helpdesk (Freshservice) ticket the Jira came from. Failures and staleness are NOT posted to
+ * Slack; they stay in state.json for the dashboard badges.
+ *
+ * The dashboard's deployment log (state.json "_recent") keeps only keys and numbers, never Jira summaries or
+ * descriptions, because the repo is public.
  *
  * The prod branch is "main" unless repos.json sets "prodBranch" for that repo.
- * Updates state.json to prevent duplicate notifications.
  *
  * Required env vars:
- *   GITHUB_TOKEN    - Fine-grained PAT with actions:read on collaterate org
- *                     (add Pull requests: read so the PR title can be looked up)
+ *   GITHUB_TOKEN    - Token that can read Actions, Contents and Pull requests of the collaterate repos
  *   SLACK_BOT_TOKEN - Slack Bot token with chat:write scope
- *   SLACK_ALERT_CHANNEL - Channel ID for deploy/failure/staleness posts (default: C0BS6F600BW)
  * Optional:
- *   DRY_RUN=1       - Print the Slack messages instead of posting; state.json is not written
+ *   SLACK_ALERT_CHANNEL - Channel for the posts (default: C0BS6F600BW)
+ *   JIRA_EMAIL, JIRA_API_TOKEN - Atlassian login that can read Jira. Without them the posts show the Jira keys
+ *                         only, with no summary and no helpdesk ticket number.
+ *   DRY_RUN=1       - Print the Slack posts instead of sending them; state.json is not written
  */
 
 const fs = require("fs");
 const path = require("path");
+const {
+  jiraUrl, ticketUrl, extractJiraKeys, adfToText, extractHelpdeskTickets, shortDescription, slackEscape,
+} = require("./change-details");
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const SLACK_BOT_TOKEN = process.env.SLACK_BOT_TOKEN;
 const SLACK_ALERT_CHANNEL = process.env.SLACK_ALERT_CHANNEL || "C0BS6F600BW";
+const JIRA_EMAIL = process.env.JIRA_EMAIL;
+const JIRA_API_TOKEN = process.env.JIRA_API_TOKEN;
+const JIRA_API_URL = "https://collaterate.atlassian.net/rest/api/3/issue/";
 const DRY_RUN = process.env.DRY_RUN === "1";
 const STALE_DAYS = 30;
-const JIRA_BASE_URL = "https://collaterate.atlassian.net/browse/";
-const JIRA_KEY_PATTERN = /\b[A-Z][A-Z0-9]+-\d+\b/;
+const RECENT_LIMIT = 200; // events kept for the dashboard's deployment log
+const MAX_JIRA_KEYS = 8; // per post, so a big release stays readable
 
 const REPOS_FILE = path.join(__dirname, "repos.json");
 const STATE_FILE = path.join(__dirname, "state.json");
@@ -76,44 +86,8 @@ function daysSince(isoDate) {
   return Math.floor((Date.now() - new Date(isoDate).getTime()) / (1000 * 60 * 60 * 24));
 }
 
-/**
- * Finds the PR and Jira key behind a workflow run. Never throws: a failed
- * lookup just leaves those fields empty so the deploy is still reported.
- */
-async function describeChange(owner, repoName, run) {
-  const message = run.head_commit?.message || "";
-  const subject = message.split("\n")[0];
-  let pr = null;
-
-  try {
-    const prs = await githubGet(
-      `https://api.github.com/repos/${owner}/${repoName}/commits/${run.head_sha}/pulls`
-    );
-    const found = prs.find((p) => p.merged_at) || prs[0];
-    if (found) pr = { number: found.number, title: found.title, url: found.html_url, branch: found.head?.ref || "" };
-  } catch (err) {
-    console.warn(`PR lookup failed for ${repoName}@${run.head_sha?.substring(0, 7)}: ${err.message}`);
-  }
-
-  if (!pr) {
-    // "Merge pull request #12 from ..." or squash "Title (#12)"
-    const match = message.match(/Merge pull request #(\d+)/) || subject.match(/\(#(\d+)\)\s*$/);
-    if (match) {
-      pr = { number: Number(match[1]), title: subject, url: `https://github.com/${owner}/${repoName}/pull/${match[1]}`, branch: "" };
-    }
-  }
-
-  const jiraMatch = [pr?.title, pr?.branch, subject, run.head_branch]
-    .map((text) => (text || "").match(JIRA_KEY_PATTERN))
-    .find(Boolean);
-
-  return { pr, subject, jiraKey: jiraMatch ? jiraMatch[0] : null };
-}
-
-function formatChange(change) {
-  const prText = change.pr ? `<${change.pr.url}|#${change.pr.number} ${change.pr.title}>` : "no PR found";
-  const jiraText = change.jiraKey ? `<${JIRA_BASE_URL}${change.jiraKey}|${change.jiraKey}>` : "no Jira key";
-  return `PR: ${prText} | Jira: ${jiraText}`;
+function formatTime(isoDate) {
+  return new Date(isoDate).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 /**
@@ -125,49 +99,151 @@ function isDeployRun(run) {
   return run.event !== "delete";
 }
 
-function formatTime(isoDate) {
-  return new Date(isoDate).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+// ─── Jira ───
+
+const jiraCache = new Map();
+
+/** Summary, status and helpdesk ticket numbers of a Jira issue, or null when Jira cannot be read. */
+async function loadJira(key) {
+  if (!JIRA_EMAIL || !JIRA_API_TOKEN) return null;
+  if (jiraCache.has(key)) return jiraCache.get(key);
+
+  let result = null;
+  try {
+    const res = await fetch(`${JIRA_API_URL}${key}?fields=summary,status,description,comment`, {
+      headers: {
+        Authorization: `Basic ${Buffer.from(`${JIRA_EMAIL}:${JIRA_API_TOKEN}`).toString("base64")}`,
+        Accept: "application/json",
+      },
+    });
+    if (res.ok) {
+      const fields = (await res.json()).fields || {};
+      let tickets = extractHelpdeskTickets(adfToText(fields.description));
+      if (tickets.length === 0) {
+        // Fall back to the comments the Freshservice integration adds to the issue.
+        tickets = extractHelpdeskTickets((fields.comment?.comments || []).map((c) => adfToText(c.body)).join("\n"));
+      }
+      result = { key, summary: fields.summary || "", status: fields.status?.name || "", tickets };
+    } else {
+      console.warn(`Jira lookup for ${key} failed: HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.warn(`Jira lookup for ${key} failed: ${err.message}`);
+  }
+  jiraCache.set(key, result);
+  return result;
 }
 
-/** What the dashboard keeps about a deploy: who, when, and the PR and Jira key behind it. */
-function summarizeChange(run, change) {
+// ─── What a change is ───
+
+/**
+ * The PR behind a run, its description, and the Jira issues it mentions. Never throws: a failed lookup leaves
+ * those fields empty so the deploy is still reported.
+ */
+async function describeChange(owner, repoName, run, jiraProjects) {
+  const message = run.head_commit?.message || "";
+  const subject = message.split("\n")[0];
+  let pr = null;
+
+  try {
+    const prs = await githubGet(
+      `https://api.github.com/repos/${owner}/${repoName}/commits/${run.head_sha}/pulls`
+    );
+    const found = prs.find((p) => p.merged_at) || prs[0];
+    if (found) {
+      pr = { number: found.number, title: found.title, url: found.html_url, branch: found.head?.ref || "", body: found.body || "" };
+    }
+  } catch (err) {
+    console.warn(`PR lookup failed for ${repoName}@${run.head_sha?.substring(0, 7)}: ${err.message}`);
+  }
+
+  if (!pr) {
+    // "Merge pull request #12 from ..." or squash "Title (#12)"
+    const match = message.match(/Merge pull request #(\d+)/) || subject.match(/\(#(\d+)\)\s*$/);
+    if (match) {
+      pr = { number: Number(match[1]), title: subject, url: `https://github.com/${owner}/${repoName}/pull/${match[1]}`, branch: "", body: "" };
+    }
+  }
+
+  const keys = extractJiraKeys([pr?.title, pr?.branch, subject, run.head_branch, pr?.body, message], jiraProjects).slice(0, MAX_JIRA_KEYS);
+  const jira = [];
+  for (const key of keys) {
+    jira.push((await loadJira(key)) || { key, summary: "", status: "", tickets: [] });
+  }
+
   return {
+    pr,
+    subject,
+    description: shortDescription(pr?.body || ""),
+    jira,
+    jiraChecked: Boolean(JIRA_EMAIL && JIRA_API_TOKEN),
+  };
+}
+
+/** What the dashboard log keeps: who, when, the PR, Jira keys and helpdesk numbers. No summaries or text. */
+function summarize(base, change) {
+  return {
+    ...base,
+    prNumber: change.pr?.number || null,
+    prTitle: change.pr?.title || change.subject || "",
+    prUrl: change.pr?.url || null,
+    jiraKeys: change.jira.map((j) => j.key),
+    tickets: [...new Set(change.jira.flatMap((j) => j.tickets))],
+  };
+}
+
+function summarizeRun(run, change) {
+  return summarize({
     at: run.updated_at,
     actor: run.actor?.login || "unknown",
     sha: run.head_sha?.substring(0, 7) || "",
     runUrl: run.html_url,
-    prNumber: change.pr?.number || null,
-    prTitle: change.pr?.title || change.subject || "",
-    prUrl: change.pr?.url || null,
-    jiraKey: change.jiraKey,
-  };
+  }, change);
 }
 
-/** Same summary for a commit on the prod branch (repos deployed by a pipeline GitHub cannot see). */
-async function summarizeCommit(owner, repoName, branch, commit) {
+async function summarizeCommit(owner, repoName, branch, commit, jiraProjects) {
   const change = await describeChange(owner, repoName, {
     head_sha: commit.sha,
     head_branch: branch,
     head_commit: { message: commit.commit?.message || "" },
-  });
-  return {
+  }, jiraProjects);
+  const summary = summarize({
     at: commit.commit?.committer?.date || commit.commit?.author?.date,
     actor: commit.author?.login || commit.commit?.author?.name || "unknown",
     sha: commit.sha.substring(0, 7),
     commitUrl: commit.html_url,
-    prNumber: change.pr?.number || null,
-    prTitle: change.pr?.title || change.subject || "",
-    prUrl: change.pr?.url || null,
-    jiraKey: change.jiraKey,
-  };
+  }, change);
+  return { summary, change };
 }
 
-/** Rebuilds the shape formatChange() reads from a stored summary. */
-function changeOf(summary) {
-  return {
-    pr: summary.prNumber ? { number: summary.prNumber, title: summary.prTitle, url: summary.prUrl } : null,
-    jiraKey: summary.jiraKey,
-  };
+// ─── Slack text ───
+
+function formatJiraLines(change) {
+  if (change.jira.length === 0) return "    Jira: none found in the PR title or description\n";
+  let text = "    *Jira / helpdesk:*\n";
+  for (const j of change.jira) {
+    const summary = j.summary ? ` ${slackEscape(j.summary)}` : "";
+    const status = j.status ? ` (${slackEscape(j.status)})` : "";
+    let helpdesk = "";
+    if (j.tickets.length > 0) {
+      helpdesk = ` — helpdesk ${j.tickets.map((t) => `<${ticketUrl(t)}|#${t}>`).join(", ")}`;
+    } else if (change.jiraChecked && j.summary) {
+      helpdesk = " — no helpdesk ticket linked";
+    }
+    text += `      • <${jiraUrl(j.key)}|${j.key}>${summary}${status}${helpdesk}\n`;
+  }
+  if (!change.jiraChecked) text += "      _(Jira login not set up, so no summaries or helpdesk numbers)_\n";
+  return text;
+}
+
+function formatUpdate(headline, owner, repoName, detail, change, link) {
+  let text = `${headline} *${owner}/${repoName}*\n`;
+  text += `    ${detail}\n`;
+  text += change.pr ? `    PR: <${change.pr.url}|#${change.pr.number} ${slackEscape(change.pr.title)}>\n` : "    PR: not found\n";
+  if (change.description) text += `    What went out: ${slackEscape(change.description)}\n`;
+  text += formatJiraLines(change);
+  text += `    ${link}\n`;
+  return text;
 }
 
 async function main() {
@@ -177,18 +253,18 @@ async function main() {
   const config = JSON.parse(fs.readFileSync(REPOS_FILE, "utf8"));
   const owner = config.owner;
   const repos = config.repos;
+  const jiraProjects = config.jiraProjects || [];
 
   let state = {};
   try { const raw = fs.readFileSync(STATE_FILE, "utf8").trim(); if (raw) state = JSON.parse(raw); } catch { state = {}; }
 
-  const newDeploys = [];
-  const newMerges = [];
-  const newFailures = [];
-  const newlyStale = [];
+  const posts = [];
   const errors = [];
   const recent = Array.isArray(state._recent) ? state._recent : [];
+  let failuresSeen = 0;
+  let staleSeen = 0;
 
-  console.log(`Checking ${repos.length} repos for deploys, failures, and staleness...`);
+  console.log(`Checking ${repos.length} repos for prod deploys...`);
 
   for (const repo of repos) {
     const tracking = repo.tracking || "workflow";
@@ -212,22 +288,29 @@ async function main() {
         if (!lastSeenSha) {
           // First look: record the baseline quietly.
           state[repo.name].lastMergedSha = commits[0].sha;
-          state[repo.name].lastMerge = await summarizeCommit(owner, repo.name, prodBranch, commits[0]);
+          state[repo.name].lastMerge = (await summarizeCommit(owner, repo.name, prodBranch, commits[0], jiraProjects)).summary;
         } else if (commits[0].sha !== lastSeenSha) {
           const seenIndex = commits.findIndex((c) => c.sha === lastSeenSha);
           const fresh = (seenIndex === -1 ? commits : commits.slice(0, seenIndex)).reverse();
+          const announcedPrs = new Set();
           for (const commit of fresh) {
-            const summary = await summarizeCommit(owner, repo.name, prodBranch, commit);
-            newMerges.push({ repo: repo.name, branch: prodBranch, commitUrl: commit.html_url, ...summary });
-            recent.push({ kind: "merged", repo: repo.name, ...summary });
+            const { summary, change } = await summarizeCommit(owner, repo.name, prodBranch, commit, jiraProjects);
             state[repo.name].lastMerge = summary;
+            // Several commits of one PR reaching the prod branch are one update, not one post each.
+            if (summary.prNumber && announcedPrs.has(summary.prNumber)) continue;
+            if (summary.prNumber) announcedPrs.add(summary.prNumber);
+            posts.push(formatUpdate(
+              ":hourglass_flowing_sand: *Merged to prod branch, prod deploy NOT confirmed:*", owner, repo.name,
+              `\`${prodBranch}\` by ${summary.actor} — ${formatTime(summary.at)}. This repo deploys through an AWS pipeline that waits for approval; merged does not mean live.`,
+              change, `<${summary.commitUrl}|${summary.sha}>`));
+            recent.push({ kind: "merged", repo: repo.name, ...summary });
           }
           state[repo.name].lastMergedSha = commits[0].sha;
         }
         continue;
       }
 
-      // ─── 1. Check for SUCCESSFUL runs on the PROD branch ───
+      // ─── 1. SUCCESSFUL runs on the PROD branch ───
       const prodBranch = repo.prodBranch || "main";
       const successUrl =
         `https://api.github.com/repos/${owner}/${repo.name}/actions/workflows/${repo.workflow}/runs` +
@@ -245,20 +328,17 @@ async function main() {
           state[repo.name].lastProdRunId = latestRun.id;
           state[repo.name].lastRunId = latestRun.id;
           state[repo.name].lastChecked = latestRun.updated_at;
-          state[repo.name].lastDeploy = summarizeChange(latestRun, await describeChange(owner, repo.name, latestRun));
+          state[repo.name].lastDeploy = summarizeRun(latestRun, await describeChange(owner, repo.name, latestRun, jiraProjects));
         } else if (latestRun.id > lastSeenId) {
           const newRuns = successRuns.filter((r) => r.id > lastSeenId).reverse();
 
           for (const run of newRuns) {
-            const change = await describeChange(owner, repo.name, run);
-            newDeploys.push({
-              repo: repo.name, branch: run.head_branch,
-              actor: run.actor?.login || "unknown", runUrl: run.html_url,
-              runId: run.id, updatedAt: run.updated_at,
-              headSha: run.head_sha?.substring(0, 7) || "",
-              change,
-            });
-            const summary = summarizeChange(run, change);
+            const change = await describeChange(owner, repo.name, run, jiraProjects);
+            const summary = summarizeRun(run, change);
+            posts.push(formatUpdate(
+              ":rocket: *Prod update:*", owner, repo.name,
+              `Deployed \`${run.head_branch}\` by ${summary.actor} — ${formatTime(run.updated_at)}`,
+              change, `<${run.html_url}|View run>`));
             recent.push({ kind: "deployed", repo: repo.name, ...summary });
             state[repo.name].lastDeploy = summary;
           }
@@ -271,7 +351,7 @@ async function main() {
         }
       }
 
-      // ─── 2. Check for FAILED runs ───
+      // ─── 2. FAILED runs: kept in state for the dashboard badge, not posted to Slack ───
       const failUrl =
         `https://api.github.com/repos/${owner}/${repo.name}/actions/workflows/${repo.workflow}/runs` +
         `?status=failure&per_page=10&exclude_pull_requests=true`;
@@ -283,27 +363,15 @@ async function main() {
         const latestFail = failRuns[0];
 
         if (!lastFailedId || latestFail.id > lastFailedId) {
-          const change = await describeChange(owner, repo.name, latestFail);
-          newFailures.push({
-            repo: repo.name, branch: latestFail.head_branch,
-            actor: latestFail.actor?.login || "unknown",
-            runUrl: latestFail.html_url, runId: latestFail.id,
-            updatedAt: latestFail.updated_at,
-            commitMsg: change.subject || latestFail.display_title || "",
-            change,
-          });
+          failuresSeen++;
           state[repo.name].lastFailedRunId = latestFail.id;
           state[repo.name].lastFailedAt = latestFail.updated_at;
         }
       }
 
-      // ─── 3. Check for STALENESS crossing ───
-      const lastChecked = state[repo.name].lastChecked;
-      const days = daysSince(lastChecked);
-      const wasNotified = state[repo.name].wasStaleNotified;
-
-      if (days >= STALE_DAYS && !wasNotified) {
-        newlyStale.push({ repo: repo.name, days });
+      // ─── 3. STALENESS: kept in state for the dashboard tag, not posted to Slack ───
+      if (daysSince(state[repo.name].lastChecked) >= STALE_DAYS && !state[repo.name].wasStaleNotified) {
+        staleSeen++;
         state[repo.name].wasStaleNotified = true;
       }
 
@@ -313,73 +381,16 @@ async function main() {
     }
   }
 
-  // Save state (the dashboard's recent-activity feed keeps the latest 40 events)
-  state._recent = recent.sort((a, b) => new Date(a.at) - new Date(b.at)).slice(-40);
+  // Save state (the dashboard's deployment log keeps the latest RECENT_LIMIT events)
+  state._recent = recent.sort((a, b) => new Date(a.at) - new Date(b.at)).slice(-RECENT_LIMIT);
   if (!DRY_RUN) fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
-  console.log(`State saved. Successes: ${newDeploys.length}, Merges: ${newMerges.length}, Failures: ${newFailures.length}, Newly stale: ${newlyStale.length}`);
+  console.log(`State saved. Updates to post: ${posts.length}. Failures recorded: ${failuresSeen}. Newly stale recorded: ${staleSeen}.`);
 
-  // ─── Send MERGED-TO-PROD-BRANCH notifications for pipeline-deployed repos (Channel) ───
-  if (newMerges.length > 0) {
-    let message = `:hourglass_flowing_sand: *${newMerges.length} merge(s) to the prod branch, prod deploy NOT confirmed*\n`;
-    message += `_These repos deploy through an AWS pipeline that waits for approval. Merged does not mean live._\n\n`;
-    const grouped = {};
-    for (const m of newMerges) { if (!grouped[m.repo]) grouped[m.repo] = []; grouped[m.repo].push(m); }
-    for (const [repo, merges] of Object.entries(grouped)) {
-      message += `*${owner}/${repo}*\n`;
-      for (const m of merges) {
-        message += `  • \`${m.branch}\` by ${m.actor} — ${formatTime(m.at)}\n`;
-        message += `    ${formatChange(changeOf(m))}\n`;
-        message += `    <${m.commitUrl}|${m.sha}>\n`;
-      }
-      message += "\n";
-    }
-    await slackPost(SLACK_ALERT_CHANNEL, message);
-    console.log("Merge message sent to channel.");
+  // One Slack post per prod update, so each reads on its own.
+  for (const post of posts) {
+    await slackPost(SLACK_ALERT_CHANNEL, post);
   }
-
-  // ─── Send SUCCESS notifications (Channel) ───
-  if (newDeploys.length > 0) {
-    const grouped = {};
-    for (const d of newDeploys) { if (!grouped[d.repo]) grouped[d.repo] = []; grouped[d.repo].push(d); }
-
-    let message = `:rocket: *${newDeploys.length} new prod deployment(s)*\n\n`;
-    for (const [repo, deploys] of Object.entries(grouped)) {
-      message += `*${owner}/${repo}*\n`;
-      for (const d of deploys) {
-        message += `  • \`${d.branch}\` by ${d.actor} — ${formatTime(d.updatedAt)}\n`;
-        message += `    ${formatChange(d.change)}\n`;
-        message += `    <${d.runUrl}|View run>\n`;
-      }
-      message += "\n";
-    }
-    await slackPost(SLACK_ALERT_CHANNEL, message);
-    console.log("Prod deploy message sent to channel.");
-  }
-
-  // ─── Send FAILURE alerts (Channel) ───
-  if (newFailures.length > 0) {
-    let message = `:red_circle: *${newFailures.length} deploy FAILURE(s) detected*\n\n`;
-    for (const f of newFailures) {
-      message += `*${owner}/${f.repo}*\n`;
-      message += `  • Branch: \`${f.branch}\` | By: ${f.actor} | ${formatTime(f.updatedAt)}\n`;
-      if (f.commitMsg) message += `  • Commit: ${f.commitMsg}\n`;
-      message += `  • ${formatChange(f.change)}\n`;
-      message += `  • <${f.runUrl}|View failed run>\n\n`;
-    }
-    await slackPost(SLACK_ALERT_CHANNEL, message);
-    console.log("Failure alert sent to channel.");
-  }
-
-  // ─── Send STALENESS crossing alerts (Channel) ───
-  if (newlyStale.length > 0) {
-    let message = `:warning: *${newlyStale.length} repo(s) just crossed ${STALE_DAYS}-day staleness threshold*\n\n`;
-    for (const s of newlyStale) {
-      message += `  • *${owner}/${s.repo}* — ${s.days} days without a deploy\n`;
-    }
-    message += `\n_These repos haven't had a successful deployment in over ${STALE_DAYS} days._`;
-    await slackPost(SLACK_ALERT_CHANNEL, message);
-    console.log("Staleness alert sent to channel.");
-  }
+  if (posts.length > 0) console.log(`${posts.length} prod update(s) sent to channel.`);
 
   if (errors.length > 0) {
     console.warn(`\n${errors.length} repo(s) had errors:`);
