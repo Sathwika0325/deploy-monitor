@@ -73,21 +73,26 @@
   },
   "gutenberg-custom-element": {},
   "sls-loyalty-system": {
-    "lastRunId": 48134892271,
-    "lastChecked": "2026-12-08T18:55:26Z",
+    "lastRunId": 48812454985,
+    "lastChecked": "2026-12-11T15:26:54Z",
     "wasStaleNotified": false,
     "lastFailedRunId": 24530550939,
     "lastFailedAt": "2026-04-16T19:49:34Z",
-    "lastProdRunId": 48134892271,
+    "lastProdRunId": 48812454985,
     "lastDeploy": {
-      "at": "2026-12-08T18:55:26Z",
+      "at": "2026-12-11T15:26:54Z",
       "actor": "dreicher-tbg",
-      "sha": "25ff937",
-      "runUrl": "https://github.com/collaterate/sls-loyalty-system/actions/runs/48134892271",
-      "prNumber": 91,
-      "prTitle": "Release: transactional expiry netting (#90)",
-      "prUrl": "https://github.com/collaterate/sls-loyalty-system/pull/91",
-      "jiraKey": null
+      "sha": "ca61588",
+      "runUrl": "https://github.com/collaterate/sls-loyalty-system/actions/runs/48812454985",
+      "prNumber": 94,
+      "prTitle": "Release: complete quote-order redemptions by loyalty coupon (TTI-26354)",
+      "prUrl": "https://github.com/collaterate/sls-loyalty-system/pull/94",
+      "jiraKeys": [
+        "TTI-26354"
+      ],
+      "tickets": [
+        "89984"
+      ]
     }
   },
   "smartpress-ai-app": {},
@@ -528,6 +533,23 @@
       "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/399",
       "jiraKeys": [],
       "tickets": []
+    },
+    {
+      "kind": "deployed",
+      "repo": "sls-loyalty-system",
+      "at": "2026-12-11T15:26:54Z",
+      "actor": "dreicher-tbg",
+      "sha": "ca61588",
+      "runUrl": "https://github.com/collaterate/sls-loyalty-system/actions/runs/48812454985",
+      "prNumber": 94,
+      "prTitle": "Release: complete quote-order redemptions by loyalty coupon (TTI-26354)",
+      "prUrl": "https://github.com/collaterate/sls-loyalty-system/pull/94",
+      "jiraKeys": [
+        "TTI-26354"
+      ],
+      "tickets": [
+        "89984"
+      ]
     }
   ]
 }
