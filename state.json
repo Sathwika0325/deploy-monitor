@@ -263,7 +263,7 @@
     "lastFailedAt": "2026-08-18T19:21:34Z"
   },
   "sls-pricing-engine": {
-    "lastMergedSha": "342afcecb616428fe6978b2d1b98e044bf0521cf",
+    "lastMergedSha": "6994ce5efc7e274e0de5623820c72340abbc942b",
     "lastMerge": {
       "at": "2026-12-11T20:19:04Z",
       "actor": "cameronbjork-tbg",
@@ -589,6 +589,21 @@
     {
       "kind": "merged",
       "repo": "sls-pricing-engine",
+      "at": "2026-12-11T17:42:52Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "04abf08",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/04abf08a2a9407738146bd3c0ac4de4a74862a1a",
+      "prNumber": 400,
+      "prTitle": "TT-451 Let the lakehouse extractor read the pricing quote data",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/400",
+      "jiraKeys": [
+        "TT-451"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
       "at": "2026-12-11T18:51:41Z",
       "actor": "cameronbjork-tbg",
       "sha": "d9ce7f2",
@@ -597,6 +612,40 @@
       "prTitle": "TT-451 Grant the data team's prod extractor roles in Prd",
       "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/404",
       "jiraKeys": [
+        "TT-451",
+        "TTI-26400"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T18:51:41Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "d9ce7f2",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/d9ce7f29d7d785e28c6e5876fc8ab596b5eb786c",
+      "prNumber": 404,
+      "prTitle": "TT-451 Grant the data team's prod extractor roles in Prd",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/404",
+      "jiraKeys": [
+        "TT-451",
+        "TTI-26400"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T20:18:22Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "b653b01",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/b653b017f13e61f11803aca93d637add7326d3fb",
+      "prNumber": 406,
+      "prTitle": "Release develop to main (2026-12-11)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/406",
+      "jiraKeys": [
+        "TTI-26391",
+        "TT-452",
         "TT-451",
         "TTI-26400"
       ],
