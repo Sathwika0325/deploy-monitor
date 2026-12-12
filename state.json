@@ -207,7 +207,7 @@
   "ledger-template-ui": {
     "lastFailedRunId": 42910678289,
     "lastFailedAt": "2026-11-10T22:03:08Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastRunId": 42910917752,
     "lastChecked": "2026-11-11T20:05:42.364Z"
   },
@@ -258,21 +258,26 @@
   "order-intake": {
     "lastRunId": 43050230226,
     "lastChecked": "2026-11-11T20:05:48.539Z",
-    "wasStaleNotified": false,
+    "wasStaleNotified": true,
     "lastFailedRunId": 32176017993,
     "lastFailedAt": "2026-08-18T19:21:34Z"
   },
   "sls-pricing-engine": {
-    "lastMergedSha": "288f9d11ef53ff5edac7b1c4a4714e659d1329fa",
+    "lastMergedSha": "342afcecb616428fe6978b2d1b98e044bf0521cf",
     "lastMerge": {
-      "at": "2026-12-10T21:50:35Z",
+      "at": "2026-12-11T20:19:04Z",
       "actor": "cameronbjork-tbg",
-      "sha": "288f9d1",
-      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/288f9d11ef53ff5edac7b1c4a4714e659d1329fa",
-      "prNumber": 399,
-      "prTitle": "Hotfix: grant Lake Formation access to the pricing quote tables",
-      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/399",
-      "jiraKeys": [],
+      "sha": "6994ce5",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/6994ce5efc7e274e0de5623820c72340abbc942b",
+      "prNumber": 406,
+      "prTitle": "Release develop to main (2026-12-11)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/406",
+      "jiraKeys": [
+        "TTI-26391",
+        "TT-452",
+        "TT-451",
+        "TTI-26400"
+      ],
       "tickets": []
     }
   },
@@ -550,6 +555,70 @@
       "tickets": [
         "89984"
       ]
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T15:41:05Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "342afce",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/342afcecb616428fe6978b2d1b98e044bf0521cf",
+      "prNumber": 402,
+      "prTitle": "TT-452 Show quote activity in the browser's time zone",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/402",
+      "jiraKeys": [
+        "TT-452"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T17:42:52Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "04abf08",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/04abf08a2a9407738146bd3c0ac4de4a74862a1a",
+      "prNumber": 400,
+      "prTitle": "TT-451 Let the lakehouse extractor read the pricing quote data",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/400",
+      "jiraKeys": [
+        "TT-451"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T18:51:41Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "d9ce7f2",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/d9ce7f29d7d785e28c6e5876fc8ab596b5eb786c",
+      "prNumber": 404,
+      "prTitle": "TT-451 Grant the data team's prod extractor roles in Prd",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/404",
+      "jiraKeys": [
+        "TT-451",
+        "TTI-26400"
+      ],
+      "tickets": []
+    },
+    {
+      "kind": "merged",
+      "repo": "sls-pricing-engine",
+      "at": "2026-12-11T20:18:22Z",
+      "actor": "cameronbjork-tbg",
+      "sha": "b653b01",
+      "commitUrl": "https://github.com/collaterate/sls-pricing-engine/commit/b653b017f13e61f11803aca93d637add7326d3fb",
+      "prNumber": 406,
+      "prTitle": "Release develop to main (2026-12-11)",
+      "prUrl": "https://github.com/collaterate/sls-pricing-engine/pull/406",
+      "jiraKeys": [
+        "TTI-26391",
+        "TT-452",
+        "TT-451",
+        "TTI-26400"
+      ],
+      "tickets": []
     }
   ]
 }
